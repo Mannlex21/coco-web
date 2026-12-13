@@ -1,8 +1,9 @@
 import { PageOjo } from "@/components/PageOjo";
+import type { ReactNode } from "react";
 import type { LegalDoc } from "@/content/legal";
 import { SITE } from "@/lib/config";
 
-export function LegalPage({ doc }: { doc: LegalDoc }) {
+export function LegalPage({ doc, children }: { doc: LegalDoc; children?: ReactNode }) {
   return (
     <article className="wrap prose">
       <PageOjo />
@@ -17,6 +18,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           ))}
         </section>
       ))}
+      {children}
     </article>
   );
 }
