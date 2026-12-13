@@ -1,0 +1,20 @@
+import type { LegalDoc } from "@/content/legal";
+import { SITE } from "@/lib/config";
+
+export function LegalPage({ doc }: { doc: LegalDoc }) {
+  return (
+    <article className="wrap prose">
+      <h1>{doc.title}</h1>
+      <p className="muted">Última actualización: {SITE.legalUpdated}</p>
+      {doc.intro && <p className="lead">{doc.intro}</p>}
+      {doc.sections.map((s) => (
+        <section key={s.heading}>
+          <h2>{s.heading}</h2>
+          {s.body.split("\n").map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </section>
+      ))}
+    </article>
+  );
+}

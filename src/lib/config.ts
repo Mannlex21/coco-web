@@ -1,0 +1,57 @@
+export const SITE = {
+  name: "Coco",
+  url: "https://coco.mannlex21.dev",
+  supportEmail: "support@mannlex21.dev",
+  legalUpdated: "13 de diciembre de 2026",
+} as const;
+
+export type AppId = "client" | "business" | "driver";
+
+export interface AppInfo {
+  id: AppId;
+  name: string;
+  short: string;
+  tagline: string;
+  blurb: string;
+  color: string;
+  features: string[];
+  playUrl: string;
+  appStoreUrl: string;
+}
+
+// Los enlaces vienen de variables de entorno; vacío = «Próximamente».
+export const APPS: AppInfo[] = [
+  {
+    id: "client",
+    name: "Coco",
+    short: "Clientes",
+    tagline: "Pídelo, lo llevamos.",
+    blurb: "Comida, tiendas, servicios y mandados a tu puerta. Elige, pide y sigue tu pedido desde el teléfono.",
+    color: "#2BB673",
+    features: ["Menús con fotos y extras a tu gusto", "Envío a domicilio o recoger en el negocio", "Mandados: que alguien lo haga por ti", "Sigue tu pedido en tiempo real"],
+    playUrl: process.env.NEXT_PUBLIC_PLAY_URL_CLIENT ?? "",
+    appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_CLIENT ?? "",
+  },
+  {
+    id: "business",
+    name: "Coco Negocios",
+    short: "Negocios",
+    tagline: "Publícalo, te lo piden.",
+    blurb: "Para dueños y equipos de negocios locales: publica tu catálogo, recibe pedidos y decide cómo se reparten.",
+    color: "#FF6B4A",
+    features: ["Pedidos con aviso inmediato", "Catálogo con secciones, extras y fotos", "Repartidores propios o independientes", "Control del efectivo y de tus ventas"],
+    playUrl: process.env.NEXT_PUBLIC_PLAY_URL_BUSINESS ?? "",
+    appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_BUSINESS ?? "",
+  },
+  {
+    id: "driver",
+    name: "Coco Repartidor",
+    short: "Repartidores",
+    tagline: "Llévalo, gánalo.",
+    blurb: "Reparte cuando quieras, como independiente o con los negocios donde trabajas, y gana por cada entrega.",
+    color: "#3B82F6",
+    features: ["Conéctate y recibe ofertas de entrega", "Ves lo que ganas antes de aceptar", "Ruta, llamada y WhatsApp en cada pedido", "Tus entregas y ganancias del día, semana y mes"],
+    playUrl: process.env.NEXT_PUBLIC_PLAY_URL_DRIVER ?? "",
+    appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_DRIVER ?? "",
+  },
+];
