@@ -1,3 +1,4 @@
+import { PageOjo } from "@/components/PageOjo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
@@ -8,6 +9,7 @@ export const metadata: Metadata = { title: "Contacto", description: "Escríbenos
 export default function Page() {
   return (
     <article className="wrap prose">
+      <PageOjo />
       <h1>Contacto</h1>
       <p className="lead">¿Una duda, un problema con un pedido o quieres sumarte a Coco? Escríbenos.</p>
 

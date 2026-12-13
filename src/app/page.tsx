@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { APPS } from "@/lib/config";
-import { Diamond } from "@/components/Motif";
+import { Ojo, PALETTES, rolePalette } from "@/components/Ojo";
 import { StoreButtons } from "@/components/StoreButtons";
 import { Wordmark } from "@/components/Wordmark";
 
@@ -14,8 +14,9 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Diamond className="hero__d1" size={96} />
-        <Diamond className="hero__d2" size={44} colors={["#1F9D8F", "#FFFFFF", "#F26A1B"]} />
+        <Ojo className="ojo hero__big" size={520} colors={PALETTES.calido} sticks />
+        <Ojo className="ojo hero__d1" size={120} colors={PALETTES.magenta} sticks />
+        <Ojo className="ojo hero__d2" size={52} colors={PALETTES.frio} />
         <div className="wrap hero__in">
           <Wordmark width={260} title="Coco" />
           <h1>
@@ -37,7 +38,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap section">
+      <section className="wrap section section--rel">
+        <Ojo className="ojo steps__o" size={64} colors={PALETTES.frio} />
         <h2>Así de fácil</h2>
         <div className="steps">
           {STEPS.map((s) => (
@@ -53,6 +55,8 @@ export default function Home() {
       <section id="apps" className="apps">
         {APPS.map((app, i) => (
           <article className="app" key={app.id} style={{ ["--role" as string]: app.color }}>
+            <Ojo className={`ojo app__big ${i % 2 ? "app__big--r" : "app__big--l"}`} size={420} colors={rolePalette(app.color)} sticks />
+            <Ojo className={`ojo app__small ${i % 2 ? "app__small--l" : "app__small--r"}`} size={56} colors={PALETTES.calido} />
             <div className={`wrap app__in ${i % 2 ? "app__in--rev" : ""}`}>
               <div className="app__text">
                 <p className="app__tag">{app.short}</p>
@@ -84,7 +88,9 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="wrap section section--narrow">
+      <section className="wrap section section--narrow section--rel">
+        <Ojo className="ojo end__big" size={300} colors={PALETTES.magenta} sticks />
+        <Ojo className="ojo end__small" size={46} colors={PALETTES.calido} />
         <h2>¿Dudas?</h2>
         <p className="lead">Escríbenos. Y si quieres borrar tu cuenta, también puedes hacerlo desde la web, aunque ya no tengas la app.</p>
         <div className="hero__cta">

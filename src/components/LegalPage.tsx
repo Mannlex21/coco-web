@@ -1,9 +1,11 @@
+import { PageOjo } from "@/components/PageOjo";
 import type { LegalDoc } from "@/content/legal";
 import { SITE } from "@/lib/config";
 
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <article className="wrap prose">
+      <PageOjo />
       <h1>{doc.title}</h1>
       <p className="muted">Última actualización: {SITE.legalUpdated}</p>
       {doc.intro && <p className="lead">{doc.intro}</p>}

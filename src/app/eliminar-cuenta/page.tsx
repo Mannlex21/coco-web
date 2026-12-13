@@ -1,3 +1,4 @@
+import { PageOjo } from "@/components/PageOjo";
 import type { Metadata } from "next";
 import { DeletionForm } from "@/components/DeletionForm";
 import { SITE } from "@/lib/config";
@@ -7,6 +8,7 @@ export const metadata: Metadata = { title: "Eliminar mi cuenta", description: "C
 export default function Page() {
   return (
     <article className="wrap prose">
+      <PageOjo />
       <h1>Eliminar mi cuenta</h1>
       <p className="lead">Puedes eliminar tu cuenta de Coco (clientes), Coco Negocios o Coco Repartidor cuando quieras.</p>
 
