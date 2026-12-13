@@ -85,14 +85,14 @@ export default function Home() {
       </section>
 
       <section className="wrap section section--narrow">
-        <h2>¿Dudas o quieres borrar tu cuenta?</h2>
-        <p className="lead">Escríbenos o solicita la eliminación de tu cuenta desde la web, aunque ya no tengas la app.</p>
+        <h2>¿Dudas?</h2>
+        <p className="lead">Escríbenos. Y si quieres borrar tu cuenta, también puedes hacerlo desde la web, aunque ya no tengas la app.</p>
         <div className="hero__cta">
-          <Link className="btn" href="/eliminar-cuenta">
-            Eliminar mi cuenta
+          <Link className="btn" href="/contacto">
+            Contáctanos
           </Link>
-          <Link className="btn btn--ghost" href="/terminos">
-            Términos y condiciones
+          <Link className="btn btn--ghost" href="/eliminar-cuenta">
+            Eliminar mi cuenta
           </Link>
         </div>
       </section>

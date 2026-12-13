@@ -6,9 +6,9 @@ import { renderEmail } from "@/emails/render";
 // Las plantillas viven en «templates emails» y se generan con `npm run emails`.
 const FROM = process.env.EMAIL_FROM ?? `Coco <no-reply@email.mannlex21.dev>`;
 
-async function send(payload: { to: string; subject: string; html: string; text: string; replyTo?: string }) {
+async function send(payload: { to: string; subject: string; html: string; text: string; replyTo?: string }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return;
+  if (!key) return false;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -16,6 +16,7 @@ async function send(payload: { to: string; subject: string; html: string; text: 
     cache: "no-store",
   });
   if (!res.ok) console.error("Resend error", res.status, await res.text().catch(() => ""));
+  return res.ok;
 }
 
 export async function notifyDeletionRequest(req: { email: string; app: DeletionApp; reason: string | null }) {
@@ -40,4 +41,20 @@ export async function notifyDeletionRequest(req: { email: string; app: DeletionA
     }),
   ]);
   results.forEach((r) => r.status === "rejected" && console.error("Correo no enviado", r.reason));
+}
+
+/** Mensaje del formulario de contacto → soporte (con reply-to del remitente). Devuelve si Resend lo aceptó. */
+export async function notifyContact(c: { name: string; email: string; topic: string; message: string }): Promise<boolean> {
+  const mail = renderEmail("contact-message", { name: c.name, email: c.email, topic: c.topic, message: c.message });
+  try {
+    return await send({
+      to: SITE.supportEmail,
+      replyTo: c.email,
+      ...mail,
+      text: `Mensaje de contacto\n\nNombre: ${c.name}\nCorreo: ${c.email}\nTema: ${c.topic}\n\n${c.message}`,
+    });
+  } catch (e) {
+    console.error("Correo de contacto no enviado", e);
+    return false;
+  }
 }

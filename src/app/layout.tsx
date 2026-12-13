@@ -27,8 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="nav" aria-label="Principal">
               <Link href="/#apps">Apps</Link>
-              <Link href="/privacidad">Privacidad</Link>
-              <Link href="/eliminar-cuenta">Eliminar cuenta</Link>
+              <Link href="/contacto">Contacto</Link>
             </nav>
           </div>
         </header>
@@ -41,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="muted">Pídelo, lo llevamos.</p>
             </div>
             <nav className="footer__links" aria-label="Legal">
+              <Link href="/contacto">Contacto</Link>
               <Link href="/privacidad">Política de privacidad</Link>
               <Link href="/terminos">Términos y condiciones</Link>
               <Link href="/eliminar-cuenta">Eliminar mi cuenta</Link>

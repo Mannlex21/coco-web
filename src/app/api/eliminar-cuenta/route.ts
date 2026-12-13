@@ -1,24 +1,10 @@
 import { NextResponse } from "next/server";
 import { validateDeletion } from "@/lib/deletion";
 import { notifyDeletionRequest } from "@/lib/email";
-
-// Límite simple por IP (en memoria: en serverless es por instancia; el índice único de la tabla frena duplicados).
-const hits = new Map<string, number[]>();
-const WINDOW_MS = 60 * 60 * 1000;
-const MAX_HITS = 5;
-
-function limited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > MAX_HITS;
-}
+import { clientIp, limited } from "@/lib/rateLimit";
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (limited(ip)) return NextResponse.json({ error: "Demasiados intentos. Intenta más tarde." }, { status: 429 });
+  if (limited("eliminar", clientIp(req))) return NextResponse.json({ error: "Demasiados intentos. Intenta más tarde." }, { status: 429 });
 
   let body: unknown;
   try {
