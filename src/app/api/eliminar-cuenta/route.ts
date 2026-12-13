@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { validateDeletion } from "@/lib/deletion";
+import { notifyDeletionRequest } from "@/lib/email";
 
 // Límite simple por IP (en memoria: en serverless es por instancia; el índice único de la tabla frena duplicados).
 const hits = new Map<string, number[]>();
@@ -47,5 +48,7 @@ export async function POST(req: Request) {
   if (!res.ok && res.status !== 409) {
     return NextResponse.json({ error: "No pudimos registrar la solicitud. Escribe a support@mannlex21.dev." }, { status: 502 });
   }
+  // Solo una solicitud nueva (201) dispara correos; un duplicado (409) no, para que no sirva para enviar correos repetidos.
+  if (res.status !== 409) await notifyDeletionRequest(parsed);
   return NextResponse.json({ ok: true });
 }
