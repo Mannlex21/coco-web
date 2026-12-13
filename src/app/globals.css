@@ -116,7 +116,8 @@ p { margin: 0 0 1rem; }
 
 /* Ojos de Dios (decoración): nunca capturan clics ni se sobreponen al texto */
 .ojo { position: absolute; pointer-events: none; z-index: 0; }
-body { overflow-x: hidden; }
+html, body { overflow-x: clip; }
+main { overflow-x: clip; }
 .section--rel { position: relative; }
 .section--rel > :not(.ojo) { position: relative; z-index: 1; }
 .hero__in { z-index: 1; }
