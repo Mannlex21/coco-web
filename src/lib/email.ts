@@ -1,10 +1,10 @@
 import { SITE } from "@/lib/config";
 import { DELETION_APPS, type DeletionApp } from "@/lib/deletion";
+import { renderEmail } from "@/emails/render";
 
 // Envío con Resend por REST (sin dependencia). Es «lo mejor posible»: si falla, la solicitud ya quedó guardada.
+// Las plantillas viven en «templates emails» y se generan con `npm run emails`.
 const FROM = process.env.EMAIL_FROM ?? `Coco <no-reply@email.mannlex21.dev>`;
-
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 async function send(payload: { to: string; subject: string; html: string; text: string; replyTo?: string }) {
   const key = process.env.RESEND_API_KEY;
@@ -19,24 +19,24 @@ async function send(payload: { to: string; subject: string; html: string; text: 
 }
 
 export async function notifyDeletionRequest(req: { email: string; app: DeletionApp; reason: string | null }) {
-  const appLabel = DELETION_APPS.find((a) => a.value === req.app)?.label ?? req.app;
-  const reason = req.reason ?? "(sin motivo)";
+  const app = DELETION_APPS.find((a) => a.value === req.app)?.label ?? req.app;
+  const vars = { email: req.email, app, reason: req.reason ?? "(sin motivo)", supportEmail: SITE.supportEmail, siteUrl: SITE.url };
+  const notice = renderEmail("deletion-notice", vars);
+  const ack = renderEmail("deletion-request", vars);
   const results = await Promise.allSettled([
     // Aviso para quien atiende las solicitudes
     send({
       to: SITE.supportEmail,
       replyTo: req.email,
-      subject: `Solicitud de eliminación de cuenta · ${appLabel}`,
-      text: `Nueva solicitud de eliminación de cuenta.\n\nCorreo: ${req.email}\nApp: ${appLabel}\nMotivo: ${reason}\n\nConfirma que es el titular respondiendo a este correo y luego elimina la cuenta. Las solicitudes están en Supabase (account_deletion_requests).`,
-      html: `<p><strong>Nueva solicitud de eliminación de cuenta.</strong></p><p>Correo: ${esc(req.email)}<br>App: ${esc(appLabel)}<br>Motivo: ${esc(reason)}</p><p>Confirma que es el titular respondiendo a este correo y luego elimina la cuenta. Las solicitudes están en Supabase (<code>account_deletion_requests</code>).</p>`,
+      ...notice,
+      text: `Nueva solicitud de eliminación de cuenta.\n\nCorreo: ${vars.email}\nApp: ${app}\nMotivo: ${vars.reason}\n\nResponde a este correo para confirmar que es el titular y luego elimina la cuenta. Las solicitudes están en Supabase (account_deletion_requests); al terminar, márcala como done.`,
     }),
     // Acuse para quien la pidió (sin repetir el motivo)
     send({
       to: req.email,
       replyTo: SITE.supportEmail,
-      subject: "Recibimos tu solicitud para eliminar tu cuenta de Coco",
-      text: `Hola,\n\nRecibimos tu solicitud para eliminar tu cuenta de ${appLabel}. Para proteger tu cuenta, te escribiremos para confirmar que eres el titular antes de eliminarla.\n\nSi tú no hiciste esta solicitud, ignora este correo o escríbenos a ${SITE.supportEmail}.\n\nCoco`,
-      html: `<p>Hola,</p><p>Recibimos tu solicitud para eliminar tu cuenta de <strong>${esc(appLabel)}</strong>. Para proteger tu cuenta, te escribiremos para confirmar que eres el titular antes de eliminarla.</p><p>Si tú no hiciste esta solicitud, ignora este correo o escríbenos a <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>.</p><p>Coco</p>`,
+      ...ack,
+      text: `Recibimos tu solicitud\n\nPediste eliminar tu cuenta de ${app} asociada a ${vars.email}.\n\nQué sigue:\n1. Te escribiremos a este correo para confirmar que eres el titular de la cuenta.\n2. Cuando lo confirmes, eliminaremos tu cuenta y tus datos.\n3. Si tienes historial de pedidos, se conserva sin tus datos de contacto.\n\nSi no pediste esto, ignora este correo: tu cuenta no se elimina sin tu confirmación. También puedes escribirnos a ${SITE.supportEmail}.\n\nCoco`,
     }),
   ]);
   results.forEach((r) => r.status === "rejected" && console.error("Correo no enviado", r.reason));
