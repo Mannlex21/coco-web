@@ -2,7 +2,7 @@ import { SITE } from "@/lib/config";
 import { DELETION_APPS, type DeletionApp } from "@/lib/deletion";
 
 // Envío con Resend por REST (sin dependencia). Es «lo mejor posible»: si falla, la solicitud ya quedó guardada.
-const FROM = process.env.EMAIL_FROM ?? `Coco <no-reply@mannlex21.dev>`;
+const FROM = process.env.EMAIL_FROM ?? `Coco <no-reply@email.mannlex21.dev>`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
