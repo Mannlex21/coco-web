@@ -13,14 +13,16 @@ interface Props {
   colors?: readonly string[];
   /** Palitos cruzados con borlas en las puntas (como el ojo de dios tejido). */
   sticks?: boolean;
+  /** Inclinación en grados (el tejido real nunca está perfectamente recto). */
+  rotate?: number;
   className?: string;
 }
 
-export function Ojo({ size = 96, colors = PALETTES.calido, sticks = false, className }: Props) {
+export function Ojo({ size = 96, colors = PALETTES.calido, sticks = false, rotate = 0, className }: Props) {
   const n = colors.length;
   const R = 46;
   return (
-    <svg aria-hidden="true" focusable="false" className={className} width={size} height={size} viewBox="-60 -60 120 120">
+    <svg aria-hidden="true" focusable="false" className={className} width={size} height={size} viewBox="-60 -60 120 120" style={rotate ? { transform: `rotate(${rotate}deg)` } : undefined}>
       {sticks && (
         <g stroke="#8E2A1E" strokeWidth="2.6" strokeLinecap="round">
           <line x1="-56" y1="0" x2="56" y2="0" />
