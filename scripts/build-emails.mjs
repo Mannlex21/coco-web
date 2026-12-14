@@ -5,7 +5,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dir = join(here, "..", "..", "templates emails");
+const dir = join(here, "..", "..", "marca", "correos");
 const names = ["deletion-request", "deletion-notice", "contact-message"];
 
 const out = {};
