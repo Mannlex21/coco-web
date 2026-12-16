@@ -14,7 +14,8 @@ export const PRIVACY: LegalDoc = {
         "Clientes: direcciones de entrega, la ubicación del teléfono cuando eliges «usar mi ubicación» para llenar una dirección (solo con la app abierta), tus pedidos, notas y negocios favoritos.\n" +
         "Negocios: datos del negocio (nombre, dirección, horarios, catálogo, imágenes), los pedidos que recibes y su historial.\n" +
         "Repartidores: tu disponibilidad (En línea), vehículos, zonas donde trabajas, los negocios con los que estás vinculado y los pedidos que entregas con su historial.\n" +
-        "Si inicias sesión con Google, recibimos tu nombre y correo de esa cuenta.",
+        "Si inicias sesión con Google, recibimos tu nombre y correo de esa cuenta.\n" +
+        "Según lo que uses: comprobantes de transferencia, fotos de la carga de un flete, y la foto (y la ubicación, si tienes el permiso activo) con la que el repartidor registra su llegada en un mandado con espera.",
     },
     {
       heading: "2. Para qué los usamos",
@@ -93,12 +94,43 @@ export const TERMS: LegalDoc = {
         "Los pedidos se pagan en efectivo al recibirlos. El precio, el envío y el total se muestran antes de confirmar. Cada negocio y repartidor define lo que le corresponde según las reglas mostradas en la app.",
     },
     {
-      heading: "6. Uso permitido",
+      heading: "6. Comisiones de Coco",
+      body:
+        "No se cobra nada antes de la fecha de apertura. Negocios y repartidores tienen 3 meses sin comisión desde la apertura o desde que se aprueba su cuenta, y Coco puede ofrecer descuentos temporales.\n" +
+        "Los montos vigentes se muestran en la app. Hoy: $8 por pedido entregado o recogido y por cita realizada; los repartidores pagan el 10 % de la tarifa de cada mandado o flete (no del dinero que adelanten).\n" +
+        "Cada mes hay 3 cancelaciones de pedidos ya aceptados (negocios) o mandados soltados (repartidores) sin costo; las siguientes se cobran.\n" +
+        "Un pedido o cita aceptado que no se cierre en 24 horas se considera realizado y se cobra.",
+    },
+    {
+      heading: "7. Pago de comisiones",
+      body:
+        "El corte es cada lunes. Hay 7 días para pagar por transferencia y subir el comprobante en la app; los adeudos menores a $50 se acumulan.\n" +
+        "Con un corte vencido el negocio deja de mostrarse y de recibir pedidos, y el repartidor no puede ponerse en línea, hasta que se apruebe el pago.",
+    },
+    {
+      heading: "8. No desviar operaciones",
+      body:
+        "Negocios y repartidores no pueden usar los datos de un cliente obtenidos en Coco para llevar sus pedidos o citas fuera de la plataforma y evitar la comisión, ni pedirle que cancele para atenderlo por fuera. Hacerlo puede causar la suspensión de la cuenta.",
+    },
+    {
+      heading: "9. Citas",
+      body:
+        "El cliente recupera su apartado si cancela con la anticipación que indica el negocio (máximo 2 días) o durante la primera hora después de apartar, si faltan más de 2 horas. Si cancela tarde, el negocio lo conserva.\n" +
+        "La inasistencia puede marcarse a partir de 10 minutos después de la hora. Un negocio que cancele 3 citas confirmadas con menos de 24 horas en 30 días puede ser suspendido.",
+    },
+    {
+      heading: "10. Mandados con espera y fletes",
+      body:
+        "La espera incluye 20 minutos; cada 10 minutos extra cuestan $10, hasta el máximo que el cliente autorice (tope de 60 minutos).\n" +
+        "En un flete el cliente debe describir la carga con verdad y subir fotos. Si no coincide, el repartidor puede cancelar reportándolo; los reportes falsos, de cualquiera de las partes, se sancionan.",
+    },
+    {
+      heading: "11. Uso permitido",
       body:
         "No puedes usar Coco para actividades ilegales, publicar contenido engañoso u ofensivo, ni intentar vulnerar la plataforma. Podemos limitar o suspender cuentas que lo hagan.",
     },
     {
-      heading: "7. Cambios y contacto",
+      heading: "12. Cambios y contacto",
       body:
         "Podemos actualizar estos términos; los cambios importantes se avisarán en la app. Seguir usando Coco después de un cambio implica aceptarlo. Contacto: support@mannlex21.dev.",
     },
