@@ -29,7 +29,7 @@ export default function Home() {
           </p>
           <div className="hero__cta">
             <Link className="btn" href="/registro">
-              Apunta tu negocio
+              Registra tu negocio
             </Link>
             <Link className="btn btn--ghost" href="/registro?tipo=repartidor">
               Quiero repartir

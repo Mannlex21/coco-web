@@ -140,7 +140,7 @@ export function SignupForm({ initial }: { initial: SignupKind }) {
         </p>
       )}
       <button className="btn" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? "Enviando…" : business ? "Apuntar mi negocio" : "Apuntarme para repartir"}
+        {state === "sending" ? "Enviando…" : business ? "Registrar mi negocio" : "Apuntarme para repartir"}
       </button>
     </form>
   );
