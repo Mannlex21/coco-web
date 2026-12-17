@@ -55,3 +55,10 @@ export const APPS: AppInfo[] = [
     appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_DRIVER ?? "",
   },
 ];
+
+// Redes sociales. Sin enlace se muestran como «Próximamente» (WhatsApp sigue en pausa).
+export const SOCIALS = [
+  { id: "facebook", label: "Facebook", url: "https://www.facebook.com/profile.php?id=61597504652438" },
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/coco.delivery" },
+  { id: "whatsapp", label: "WhatsApp", url: "" },
+] as const;

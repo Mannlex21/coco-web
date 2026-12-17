@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Inter } from "next/font/google";
 import { SITE } from "@/lib/config";
 import { MotifBand } from "@/components/Motif";
+import { SocialLinks } from "@/components/SocialLinks";
 import { Wordmark } from "@/components/Wordmark";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div>
               <Wordmark width={96} />
               <p className="muted">Pídelo, lo llevamos.</p>
+              <SocialLinks />
             </div>
             <nav className="footer__links" aria-label="Legal">
               <Link href="/registro">Registra tu negocio o repartidor</Link>

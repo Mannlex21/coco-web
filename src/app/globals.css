@@ -160,3 +160,9 @@ main { overflow-x: clip; }
   .nav { gap: 12px; font-size: 0.85rem; }
   .nav a[href="/#apps"], .nav a[href="/privacidad"] { display: none; }
 }
+
+/* Redes sociales del pie. La que aún no tiene enlace se ve apagada. */
+.social { display: flex; gap: 10px; list-style: none; margin: 12px 0 0; padding: 0; }
+.social a, .social__soon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid currentColor; color: inherit; }
+.social__soon { opacity: 0.4; }
+.footer .social svg { margin: 0; }
