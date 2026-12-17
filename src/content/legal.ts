@@ -16,7 +16,8 @@ export const PRIVACY: LegalDoc = {
         "Repartidores: tu disponibilidad (En línea), vehículos, zonas donde trabajas, los negocios con los que estás vinculado y los pedidos que entregas con su historial.\n" +
         "Si inicias sesión con Google, recibimos tu nombre y correo de esa cuenta.\n" +
         "Registro anticipado en este sitio: nombre, teléfono, correo (opcional), ciudad, colonia y código postal, y el nombre y giro de tu negocio o el vehículo con el que repartirías. Solo los usamos para contactarte y darte de alta; puedes pedir que los borremos escribiendo a support@mannlex21.dev.\n" +
-        "Según lo que uses: comprobantes de transferencia, fotos de la carga de un flete, y la foto (y la ubicación, si tienes el permiso activo) con la que el repartidor registra su llegada en un mandado con espera.",
+        "Según lo que uses: comprobantes de transferencia, fotos de la carga de un flete, y la foto (y la ubicación, si tienes el permiso activo) con la que el repartidor registra su llegada en un mandado con espera.\n" +
+        "Cuando un negocio lo pide para un pedido: el archivo (PDF o imagen) o la receta médica que adjuntes. Una receta puede contener datos de salud.",
     },
     {
       heading: "2. Para qué los usamos",
@@ -48,7 +49,7 @@ export const PRIVACY: LegalDoc = {
     {
       heading: "7. Seguridad y conservación",
       body:
-        "Protegemos tus datos con acceso restringido por cuenta y conexiones cifradas. Los conservamos mientras tengas una cuenta activa y el tiempo necesario para cumplir obligaciones legales.",
+        "Protegemos tus datos con acceso restringido por cuenta y conexiones cifradas. Los conservamos mientras tengas una cuenta activa y el tiempo necesario para cumplir obligaciones legales. Los archivos y recetas adjuntos a un pedido son privados: solo los ven tú y ese negocio, y se borran 7 días después de que el pedido se entrega o se cancela.",
     },
     {
       heading: "8. Menores de edad",
