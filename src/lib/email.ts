@@ -66,7 +66,7 @@ export async function notifySignup(s: Signup) {
   const message = [
     business ? `Negocio: ${s.business_name}` : `Vehículo: ${VEHICLES.find((v) => v.value === s.vehicle)?.label}`,
     `Teléfono: ${s.phone}`,
-    `Lugar: ${[s.locality, s.city].filter(Boolean).join(", ")}`,
+    `Lugar: ${[s.locality, s.city, s.postal_code && `CP ${s.postal_code}`].filter(Boolean).join(", ")}`,
     s.offer && `Ofrece: ${s.offer}`,
     s.comments && `Comentarios: ${s.comments}`,
   ]

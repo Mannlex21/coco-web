@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { LocationFields } from "@/components/LocationFields";
 import { VEHICLES, type SignupKind } from "@/lib/signup";
 
 type State = "idle" | "sending" | "done" | "error";
@@ -85,14 +86,7 @@ export function SignupForm({ initial }: { initial: SignupKind }) {
         Teléfono (de preferencia con WhatsApp)
         <input type="tel" name="phone" autoComplete="tel-national" inputMode="numeric" required maxLength={20} placeholder="10 dígitos" />
       </label>
-      <label>
-        Ciudad o municipio
-        <input type="text" name="city" autoComplete="address-level2" required maxLength={100} />
-      </label>
-      <label>
-        Colonia o localidad (opcional)
-        <input type="text" name="locality" maxLength={100} />
-      </label>
+      <LocationFields />
       {business ? (
         <label>
           ¿Qué vendes o qué servicio das? (opcional)

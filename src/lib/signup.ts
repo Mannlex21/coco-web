@@ -15,6 +15,7 @@ export interface Signup {
   name: string;
   phone: string;
   city: string;
+  postal_code: string | null;
   locality: string | null;
   email: string | null;
   business_name: string | null;
@@ -34,6 +35,7 @@ export function validateSignup(body: unknown): { ok: true; data: Signup } | { ok
   const name = str("name");
   const phone = str("phone", 30).replace(/\D/g, "");
   const city = str("city");
+  const postalCode = str("postalCode", 10);
   const email = str("email", MAX_EMAIL + 1).toLowerCase();
   const businessName = str("businessName");
   const vehicle = str("vehicle");
@@ -41,6 +43,7 @@ export function validateSignup(body: unknown): { ok: true; data: Signup } | { ok
   if (business && !businessName) return fail("Escribe el nombre de tu negocio.");
   if (!name) return fail("Escribe tu nombre.");
   if (phone.length !== 10) return fail("Escribe tu teléfono a 10 dígitos.");
+  if (postalCode && !/^\d{5}$/.test(postalCode)) return fail("El código postal son 5 dígitos.");
   if (!city) return fail("Escribe tu ciudad o municipio.");
   if (email && (email.length > MAX_EMAIL || !EMAIL_RE.test(email))) return fail("Escribe un correo válido o déjalo vacío.");
   if (!business && !VEHICLES.some((v) => v.value === vehicle)) return fail("Elige tu vehículo.");
@@ -54,6 +57,7 @@ export function validateSignup(body: unknown): { ok: true; data: Signup } | { ok
       name,
       phone,
       city,
+      postal_code: postalCode || null,
       locality: str("locality") || null,
       email: email || null,
       business_name: business ? businessName : null,
