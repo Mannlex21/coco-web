@@ -56,9 +56,9 @@ export const APPS: AppInfo[] = [
   },
 ];
 
-// Redes sociales. Sin enlace se muestran como «Próximamente» (WhatsApp sigue en pausa).
-export const SOCIALS = [
+// Redes sociales. Sin enlace se muestran como «Próximamente».
+export const SOCIALS: readonly { id: "facebook" | "instagram" | "whatsapp"; label: string; url: string }[] = [
   { id: "facebook", label: "Facebook", url: "https://www.facebook.com/profile.php?id=61597504652438" },
   { id: "instagram", label: "Instagram", url: "https://www.instagram.com/coco.delivery" },
-  { id: "whatsapp", label: "WhatsApp", url: "" },
-] as const;
+  { id: "whatsapp", label: "WhatsApp", url: "https://wa.me/523231000781" },
+];
