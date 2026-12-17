@@ -146,3 +146,17 @@ main { overflow-x: clip; }
   .end__big { width: 200px; height: 200px; right: -90px; top: -10px; opacity: 0.6; }
   .steps__o { width: 44px; height: 44px; }
 }
+
+/* Registro: dos opciones lado a lado y casillas en línea. */
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice .btn { padding: 12px 10px; }
+.form label.check { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.form label.check input { width: 20px; height: 20px; padding: 0; flex: none; }
+
+/* Botón de registro en el encabezado; en teléfono el menú cede espacio para que quepa. */
+.nav { align-items: center; }
+.nav a.nav__cta { padding: 8px 18px; text-decoration: none; white-space: nowrap; }
+@media (max-width: 560px) {
+  .nav { gap: 12px; font-size: 0.85rem; }
+  .nav a[href="/#apps"], .nav a[href="/privacidad"] { display: none; }
+}

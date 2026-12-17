@@ -15,6 +15,7 @@ export const PRIVACY: LegalDoc = {
         "Negocios: datos del negocio (nombre, dirección, horarios, catálogo, imágenes), los pedidos que recibes y su historial.\n" +
         "Repartidores: tu disponibilidad (En línea), vehículos, zonas donde trabajas, los negocios con los que estás vinculado y los pedidos que entregas con su historial.\n" +
         "Si inicias sesión con Google, recibimos tu nombre y correo de esa cuenta.\n" +
+        "Registro anticipado en este sitio: nombre, teléfono, correo (opcional), ciudad y colonia, y el nombre y giro de tu negocio o el vehículo con el que repartirías. Solo los usamos para contactarte y darte de alta; puedes pedir que los borremos escribiendo a support@mannlex21.dev.\n" +
         "Según lo que uses: comprobantes de transferencia, fotos de la carga de un flete, y la foto (y la ubicación, si tienes el permiso activo) con la que el repartidor registra su llegada en un mandado con espera.",
     },
     {

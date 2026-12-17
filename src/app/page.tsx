@@ -28,11 +28,11 @@ export default function Home() {
             Coco conecta a los negocios de tu localidad con quienes los visitan y con quienes reparten. Tres apps, una sola comunidad.
           </p>
           <div className="hero__cta">
-            <a className="btn" href="#apps">
-              Conoce las apps
-            </a>
-            <Link className="btn btn--ghost" href="/privacidad">
-              Política de privacidad
+            <Link className="btn" href="/registro">
+              Apunta tu negocio
+            </Link>
+            <Link className="btn btn--ghost" href="/registro?tipo=repartidor">
+              Quiero repartir
             </Link>
           </div>
         </div>

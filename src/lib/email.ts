@@ -1,6 +1,7 @@
 import { SITE } from "@/lib/config";
 import { DELETION_APPS, type DeletionApp } from "@/lib/deletion";
 import { renderEmail } from "@/emails/render";
+import { VEHICLES, type Signup } from "@/lib/signup";
 
 // Envío con Resend por REST (sin dependencia). Es «lo mejor posible»: si falla, la solicitud ya quedó guardada.
 // Las plantillas viven en «templates emails» y se generan con `npm run emails`.
@@ -12,7 +13,7 @@ async function send(payload: { to: string; subject: string; html: string; text: 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [payload.to], subject: payload.subject, html: payload.html, text: payload.text, reply_to: payload.replyTo }),
+    body: JSON.stringify({ from: FROM, to: [payload.to], subject: payload.subject, html: payload.html, text: payload.text, reply_to: payload.replyTo || undefined }),
     cache: "no-store",
   });
   if (!res.ok) console.error("Resend error", res.status, await res.text().catch(() => ""));
@@ -57,4 +58,19 @@ export async function notifyContact(c: { name: string; email: string; topic: str
     console.error("Correo de contacto no enviado", e);
     return false;
   }
+}
+
+/** Aviso a soporte de un registro anticipado (reutiliza la plantilla de contacto). El registro ya quedó guardado. */
+export async function notifySignup(s: Signup) {
+  const business = s.kind === "business";
+  const message = [
+    business ? `Negocio: ${s.business_name}` : `Vehículo: ${VEHICLES.find((v) => v.value === s.vehicle)?.label}`,
+    `Teléfono: ${s.phone}`,
+    `Lugar: ${[s.locality, s.city].filter(Boolean).join(", ")}`,
+    s.offer && `Ofrece: ${s.offer}`,
+    s.comments && `Comentarios: ${s.comments}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  await notifyContact({ name: s.name, email: s.email ?? "", topic: business ? "Registro de negocio" : "Registro de repartidor", message });
 }
