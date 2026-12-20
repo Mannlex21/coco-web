@@ -94,7 +94,7 @@ export const TERMS: LegalDoc = {
       heading: "5. Pedidos y pagos",
       body:
         "Los pedidos y mandados se pagan en efectivo al recibirlos o, cuando la opción esté disponible y el negocio o repartidor la acepte, con tarjeta dentro de la app. El precio, el envío y el total se muestran antes de confirmar. Coco no cobra comisión al cliente.\n" +
-        "El envío de un pedido es del repartidor o del negocio que lo entrega; Coco no se queda con parte de él. Si un negocio ofrece envío gratis, ese envío lo paga el negocio.",
+        "La tarifa de envío se muestra antes de confirmar. Si un negocio ofrece envío gratis, ese envío lo paga el negocio.",
     },
     {
       heading: "6. Cobros a negocios",
@@ -111,7 +111,7 @@ export const TERMS: LegalDoc = {
       heading: "7. Cobros a repartidores",
       body:
         "Montos vigentes, con IVA incluido:\n" +
-        "• Entregas de pedidos de negocios: sin comisión; el repartidor independiente recibe su tarifa de envío completa (menos la comisión del procesador si algún mandado se paga con tarjeta, ver abajo).\n" +
+        "• Entregas de pedidos de negocios: sus condiciones están en revisión; cualquier cobro se avisará antes de aplicarse.\n" +
         "• Mandados y fletes entregados: los primeros 10 de cada mes calendario no pagan comisión. Del 11 en adelante, 10 % de la tarifa final (incluye la contraoferta aceptada y el tiempo de espera; no incluye el dinero para compras). No hay máximo.\n" +
         "• Soltar un mandado ya tomado: 3 sin costo cada mes; desde el cuarto se cobra el 10 % de su tarifa.\n" +
         "• Reporte de carga de un flete que, al revisarlo, no procede: se cobra el 10 % de su tarifa.\n" +
