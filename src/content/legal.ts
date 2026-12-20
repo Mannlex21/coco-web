@@ -93,46 +93,67 @@ export const TERMS: LegalDoc = {
     {
       heading: "5. Pedidos y pagos",
       body:
-        "Los pedidos se pagan en efectivo al recibirlos. El precio, el envío y el total se muestran antes de confirmar. Cada negocio y repartidor define lo que le corresponde según las reglas mostradas en la app.",
+        "Los pedidos y mandados se pagan en efectivo al recibirlos o, cuando la opción esté disponible y el negocio o repartidor la acepte, con tarjeta dentro de la app. El precio, el envío y el total se muestran antes de confirmar. Coco no cobra comisión al cliente.\n" +
+        "El envío de un pedido es del repartidor o del negocio que lo entrega; Coco no se queda con parte de él. Si un negocio ofrece envío gratis, ese envío lo paga el negocio.",
     },
     {
-      heading: "6. Comisiones de Coco",
+      heading: "6. Cobros a negocios",
       body:
-        "No se cobra nada antes de la fecha de apertura. Negocios y repartidores tienen 3 meses sin comisión desde la apertura o desde que se aprueba su cuenta, y Coco puede ofrecer descuentos temporales.\n" +
-        "Los montos vigentes se muestran en la app. Hoy: $8 por pedido entregado o recogido y por cita realizada; los repartidores pagan el 10 % de la tarifa de cada mandado o flete (no del dinero que adelanten).\n" +
-        "Cada mes hay 3 cancelaciones de pedidos ya aceptados (negocios) o mandados soltados (repartidores) sin costo; las siguientes se cobran.\n" +
-        "Un pedido o cita aceptado que no se cierre en 24 horas se considera realizado y se cobra.",
+        "Montos vigentes, con IVA incluido:\n" +
+        "• Pedidos entregados o recogidos y citas realizadas: los primeros 10 de cada mes calendario no pagan comisión. Del 11 en adelante, 4 % del subtotal (productos o servicios, sin el envío), con máximo de $15 por pedido o cita.\n" +
+        "• Los 10 gratis son por dueño (se comparten entre sus negocios), se reinician el día 1 y no se acumulan.\n" +
+        "• Citas con apartado pagado en las que el cliente no asiste o cancela tarde: cuentan como cita realizada. Sin apartado pagado no se cobra.\n" +
+        "• Cancelar un pedido ya aceptado (también de común acuerdo con el cliente): 3 sin costo cada mes; desde la cuarta se cobra el 4 %, máximo $15. Estas cancelaciones no usan los 10 gratis.\n" +
+        "• Cancelar una cita ya confirmada con menos de 24 horas de anticipación: se cobra el 4 %, máximo $15.\n" +
+        "• Pedidos con tarjeta: el cliente paga a la cuenta de Coco; la comisión completa del procesador de pagos (Mercado Pago) se descuenta de la venta, aparte de la comisión de Coco, y el resto se deposita al negocio. Aceptar tarjeta es opcional.",
     },
     {
-      heading: "7. Pago de comisiones",
+      heading: "7. Cobros a repartidores",
       body:
-        "El corte es cada lunes. Hay 7 días para pagar por transferencia y subir el comprobante en la app; los adeudos menores a $50 se acumulan.\n" +
-        "Con un corte vencido el negocio deja de mostrarse y de recibir pedidos, y el repartidor no puede ponerse en línea, hasta que se apruebe el pago.",
+        "Montos vigentes, con IVA incluido:\n" +
+        "• Entregas de pedidos de negocios: sin comisión; el repartidor independiente recibe su tarifa de envío completa (menos la comisión del procesador si algún mandado se paga con tarjeta, ver abajo).\n" +
+        "• Mandados y fletes entregados: los primeros 10 de cada mes calendario no pagan comisión. Del 11 en adelante, 10 % de la tarifa final (incluye la contraoferta aceptada y el tiempo de espera; no incluye el dinero para compras). No hay máximo.\n" +
+        "• Soltar un mandado ya tomado: 3 sin costo cada mes; desde el cuarto se cobra el 10 % de su tarifa.\n" +
+        "• Reporte de carga de un flete que, al revisarlo, no procede: se cobra el 10 % de su tarifa.\n" +
+        "• Mandados con tarjeta: la comisión completa del procesador de pagos (Mercado Pago) se descuenta de la tarifa. Aceptar tarjeta es opcional.",
     },
     {
-      heading: "8. No desviar operaciones",
+      heading: "8. Periodo gratis y promociones",
+      body:
+        "No se cobra comisión antes de la fecha de apertura. Negocios y repartidores tienen 3 meses sin comisión desde la apertura o desde que se aprueba su cuenta, y Coco puede ofrecer descuentos temporales. La oferta vigente se muestra en la app.",
+    },
+    {
+      heading: "9. Pago de comisiones",
+      body:
+        "El corte es cada lunes. Hay 7 días para pagar, por transferencia subiendo el comprobante en la app o con tarjeta cuando esté disponible (sin recargo para quien paga el adeudo). Los adeudos menores a $50 se acumulan.\n" +
+        "Con un corte vencido el negocio deja de mostrarse y de recibir pedidos, y el repartidor no puede ponerse en línea, hasta que se registre el pago. No se puede eliminar una cuenta con adeudo.\n" +
+        "El saldo a favor (por ejemplo, de ventas con tarjeta) se deposita a la cuenta bancaria registrada.\n" +
+        "Un pedido, mandado o cita aceptado que no se cierre en 24 horas se considera realizado y se cobra.",
+    },
+    {
+      heading: "10. No desviar operaciones",
       body:
         "Negocios y repartidores no pueden usar los datos de un cliente obtenidos en Coco para llevar sus pedidos o citas fuera de la plataforma y evitar la comisión, ni pedirle que cancele para atenderlo por fuera. Hacerlo puede causar la suspensión de la cuenta.",
     },
     {
-      heading: "9. Citas",
+      heading: "11. Citas",
       body:
         "El cliente recupera su apartado si cancela con la anticipación que indica el negocio (máximo 2 días) o durante la primera hora después de apartar, si faltan más de 2 horas. Si cancela tarde, el negocio lo conserva.\n" +
         "La inasistencia puede marcarse a partir de 10 minutos después de la hora. Un negocio que cancele 3 citas confirmadas con menos de 24 horas en 30 días puede ser suspendido.",
     },
     {
-      heading: "10. Mandados con espera y fletes",
+      heading: "12. Mandados con espera y fletes",
       body:
         "La espera incluye 20 minutos; cada 10 minutos extra cuestan $10, hasta el máximo que el cliente autorice (tope de 60 minutos).\n" +
         "En un flete el cliente debe describir la carga con verdad y subir fotos. Si no coincide, el repartidor puede cancelar reportándolo; los reportes falsos, de cualquiera de las partes, se sancionan.",
     },
     {
-      heading: "11. Uso permitido",
+      heading: "13. Uso permitido",
       body:
         "No puedes usar Coco para actividades ilegales, publicar contenido engañoso u ofensivo, ni intentar vulnerar la plataforma. Podemos limitar o suspender cuentas que lo hagan.",
     },
     {
-      heading: "12. Cambios y contacto",
+      heading: "14. Cambios y contacto",
       body:
         "Podemos actualizar estos términos; los cambios importantes se avisarán en la app. Seguir usando Coco después de un cambio implica aceptarlo. Contacto: support@mannlex21.dev.",
     },
