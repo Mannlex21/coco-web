@@ -105,6 +105,7 @@ export const TERMS: LegalDoc = {
         "• Los 10 gratis son por dueño (se comparten entre sus negocios), se reinician el día 1 y no se acumulan.\n" +
         "• Citas con apartado pagado en las que el cliente no asiste o cancela tarde: cuentan como cita realizada. Sin apartado pagado no se cobra.\n" +
         "• Cancelar un pedido ya aceptado (también de común acuerdo con el cliente): 3 sin costo cada mes; desde la cuarta se cobra el 4 %, máximo $15. Estas cancelaciones no usan los 10 gratis.\n" +
+        "• Pedido a domicilio aceptado que no salga en 24 horas (en programados, desde su fecha): se cancela solo. Si no le asignaste repartidor ni intentaste ofrecerlo a uno independiente, cuenta como cancelación tuya (punto anterior). Si lo intentaste y nadie lo tomó, o no había ninguno disponible, no cuenta, tampoco si lo cancelas tú cuando ya no hay una oferta en curso.\n" +
         "• Cancelar una cita ya confirmada con menos de 24 horas de anticipación: se cobra el 4 %, máximo $15.\n" +
         "• Pedidos con tarjeta: el cliente paga a la cuenta de Coco; la comisión completa del procesador de pagos (Mercado Pago) se descuenta de la venta, aparte de la comisión de Coco, y el resto se deposita al negocio. Aceptar tarjeta es opcional.",
     },
@@ -129,7 +130,7 @@ export const TERMS: LegalDoc = {
         "El corte es cada lunes. Hay 7 días para pagar, por transferencia subiendo el comprobante en la app o con tarjeta cuando esté disponible (sin recargo para quien paga el adeudo). Los adeudos menores a $50 se acumulan.\n" +
         "Con un corte vencido el negocio deja de mostrarse y de recibir pedidos, y el repartidor no puede ponerse en línea, hasta que se registre el pago. No se puede eliminar una cuenta con adeudo.\n" +
         "El saldo a favor (por ejemplo, de ventas con tarjeta) se deposita a la cuenta bancaria registrada.\n" +
-        "Un pedido, mandado o cita aceptado que no se cierre en 24 horas se considera realizado y se cobra.",
+        "Un pedido para recoger, un envío que ya salió con repartidor, un mandado o una cita que no se cierre en 24 horas se considera realizado y se cobra. Si el cliente confirma que sí recibió un pedido sin repartidor asignado, cuenta como entregado y se cobra.",
     },
     {
       heading: "10. No desviar operaciones",
