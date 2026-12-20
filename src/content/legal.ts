@@ -33,7 +33,7 @@ export const PRIVACY: LegalDoc = {
     {
       heading: "4. Ubicación y permisos",
       body:
-        "La ubicación se usa solo mientras la app está abierta y únicamente para llenar una dirección o mostrar tu zona. No rastreamos tu ubicación en segundo plano. La cámara y las fotos se usan solo cuando eliges subir una imagen. Puedes retirar estos permisos en los ajustes de tu teléfono.",
+        "Clientes y negocios: la ubicación se usa solo mientras la app está abierta, para llenar una dirección o mostrar tu zona.\nRepartidores: mientras estás En línea se pide tener la ubicación activa y, mientras llevas un pedido a domicilio, se comparte también con la app en segundo plano (con un aviso fijo en el teléfono). El cliente y el negocio de ese pedido ven por dónde vas. El recorrido se borra a los 30 días; el punto donde confirmaste la entrega se guarda con el pedido como prueba de entrega.\nTodos: La cámara y las fotos se usan solo cuando eliges subir una imagen. Puedes retirar estos permisos en los ajustes de tu teléfono.",
     },
     {
       heading: "5. Notificaciones",
@@ -94,7 +94,8 @@ export const TERMS: LegalDoc = {
       heading: "5. Pedidos y pagos",
       body:
         "Los pedidos y mandados se pagan en efectivo al recibirlos o, cuando la opción esté disponible y el negocio o repartidor la acepte, con tarjeta dentro de la app. El precio, el envío y el total se muestran antes de confirmar. Coco no cobra comisión al cliente.\n" +
-        "La tarifa de envío se muestra antes de confirmar. Si un negocio ofrece envío gratis, ese envío lo paga el negocio.",
+        "La tarifa de envío se muestra antes de confirmar. Si un negocio ofrece envío gratis, ese envío lo paga el negocio.\n" +
+        "Contracargos (cliente que desconoce un pago con tarjeta): Coco presentará las pruebas de entrega al procesador. Si aun así el cargo se revierte: con la entrega confirmada con PIN lo asume Coco; si el negocio liberó el PIN, lo asume el negocio cuando la ubicación muestra que el repartidor llegó a la dirección, y el repartidor, tras revisión de Coco, cuando no hay ubicación que lo muestre; con repartidor propio del negocio lo asume el negocio. Si el pedido no se entregó o llegó mal, lo asume quien haya incumplido. El monto puede descontarse de saldos o sumarse al adeudo.",
     },
     {
       heading: "6. Cobros a negocios",
