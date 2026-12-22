@@ -22,6 +22,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
   const highlightApp = parseAppParam(sp.app ?? sp.tipo);
 
   const waBase = SOCIALS.find((s) => s.id === "whatsapp")?.url || "https://wa.me/523231000781";
+  const facebookUrl = SOCIALS.find((s) => s.id === "facebook")?.url || "";
   const instagramUrl = SOCIALS.find((s) => s.id === "instagram")?.url || "";
   const waHelp = `${waBase}?text=${encodeURIComponent("¡Hola! Necesito ayuda para descargar la app de Coco.")}`;
 
@@ -41,6 +42,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
           initialDetected={initialDetected}
           highlightApp={highlightApp}
           waBase={waBase}
+          facebookUrl={facebookUrl}
           instagramUrl={instagramUrl}
         />
 
@@ -54,7 +56,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
               Escribir por WhatsApp
             </a>
             <Link className="btn btn--ghost btn--sm" href="/registro">
-              Prerregistro
+              Regístrate
             </Link>
           </div>
         </div>

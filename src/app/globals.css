@@ -175,11 +175,9 @@ main { overflow-x: clip; }
 .storepage__ojo2 { right: 27%; top: 62px; z-index: 0; }
 .storepage a:focus-visible, .storepage button:focus-visible { outline: 3px solid #ffb54780; outline-offset: 2px; }
 
-.os-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 24px; }
-.os-panel__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
-.os-panel__title { font-weight: 800; font-size: 1.1rem; margin: 0; }
-.os-panel__helper { margin: 0; font-size: 0.9rem; color: #3b3631; }
-.os-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.os-select { margin-top: 22px; position: relative; z-index: 1; }
+.os-helper { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); }
+.os-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; }
 .os-tab { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #cfcac4; background: #fff; color: var(--ink); font: inherit; cursor: pointer; text-align: left; }
 .os-tab svg { flex: none; }
 .os-tab__text { display: grid; line-height: 1.2; }
@@ -213,7 +211,7 @@ main { overflow-x: clip; }
 .storehelp { margin-top: 44px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; z-index: 1; }
 .storehelp h2 { margin-bottom: 8px; }
 .storehelp a:not(.btn) { color: var(--ink); text-decoration-color: var(--orange); text-underline-offset: 3px; }
-.storehelp__cta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-top: 14px; max-width: 440px; }
+.storehelp__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; max-width: 380px; }
 .storehelp__cta .btn { text-align: center; white-space: nowrap; padding-inline: 12px; }
 
 @media (max-width: 980px) {
@@ -223,7 +221,6 @@ main { overflow-x: clip; }
   .storepage__ojo1 { width: 250px; height: 250px; right: -130px; top: -85px; opacity: 0.32; }
   .storepage__ojo2 { display: none; }
   .storepage__in { padding-top: 32px; }
-  .os-panel { padding: 16px; }
   .os-tab { padding: 10px 8px; gap: 8px; }
   .os-tab__text strong { font-size: 0.92rem; }
   .os-tab__text small { font-size: 0.74rem; }
