@@ -17,44 +17,53 @@ function AppleIcon() {
   );
 }
 
+/** Un botón de tienda (Google Play o App Store): enlace si la variable de entorno existe; si no, «Próximamente». */
+export function StoreLink({ app, kind, className = "" }: { app: AppInfo; kind: "play" | "apple"; className?: string }) {
+  const cls = className ? ` ${className}` : "";
+  if (kind === "play") {
+    return app.playUrl ? (
+      <a className={`store${cls}`} href={app.playUrl} target="_blank" rel="noopener noreferrer" style={{ background: "#161412" }}>
+        <PlayIcon />
+        <span>
+          <small>Disponible en</small>
+          Google Play
+        </span>
+      </a>
+    ) : (
+      <span className={`store store--soon${cls}`} aria-disabled="true">
+        <PlayIcon />
+        <span>
+          <small>Próximamente en</small>
+          Google Play
+        </span>
+      </span>
+    );
+  }
+  return app.appStoreUrl ? (
+    <a className={`store${cls}`} href={app.appStoreUrl} target="_blank" rel="noopener noreferrer" style={{ background: "#161412" }}>
+      <AppleIcon />
+      <span>
+        <small>Disponible en</small>
+        App Store
+      </span>
+    </a>
+  ) : (
+    <span className={`store store--soon${cls}`} aria-disabled="true">
+      <AppleIcon />
+      <span>
+        <small>Próximamente en</small>
+        App Store
+      </span>
+    </span>
+  );
+}
+
 /** Botones de tienda: con enlace si la variable de entorno existe; si no, «Próximamente». */
 export function StoreButtons({ app }: { app: AppInfo }) {
   return (
     <div className="stores">
-      {app.playUrl ? (
-        <a className="store" href={app.playUrl} target="_blank" rel="noopener noreferrer" style={{ background: "#161412" }}>
-          <PlayIcon />
-          <span>
-            <small>Disponible en</small>
-            Google Play
-          </span>
-        </a>
-      ) : (
-        <span className="store store--soon" aria-disabled="true">
-          <PlayIcon />
-          <span>
-            <small>Próximamente en</small>
-            Google Play
-          </span>
-        </span>
-      )}
-      {app.appStoreUrl ? (
-        <a className="store" href={app.appStoreUrl} target="_blank" rel="noopener noreferrer" style={{ background: "#161412" }}>
-          <AppleIcon />
-          <span>
-            <small>Disponible en</small>
-            App Store
-          </span>
-        </a>
-      ) : (
-        <span className="store store--soon" aria-disabled="true">
-          <AppleIcon />
-          <span>
-            <small>Próximamente en</small>
-            App Store
-          </span>
-        </span>
-      )}
+      <StoreLink app={app} kind="play" />
+      <StoreLink app={app} kind="apple" />
     </div>
   );
 }

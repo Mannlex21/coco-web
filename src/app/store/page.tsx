@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { headers } from "next/headers";
+import { APPS, SITE, SOCIALS } from "@/lib/config";
+import { parseAppParam, parseOsParam, platformFromUserAgent } from "@/lib/platform";
+import { Ojo, PALETTES } from "@/components/Ojo";
+import { StorePicker } from "@/components/StorePicker";
+
+export const metadata: Metadata = {
+  title: "Descarga la app",
+  description: "Descarga Coco, Coco Negocios y Coco Repartidor desde Google Play en Android o desde el App Store en iPhone y iPad.",
+};
+
+export default async function StorePage({ searchParams }: { searchParams: Promise<{ os?: string; app?: string; tipo?: string }> }) {
+  const h = await headers();
+  const sp = await searchParams;
+
+  const guess = platformFromUserAgent(h.get("user-agent"), h.get("sec-ch-ua-platform"));
+  const osParam = parseOsParam(sp.os);
+  const initialPlatform = osParam ?? guess.platform;
+  const initialDetected = osParam ? false : guess.detected;
+  const highlightApp = parseAppParam(sp.app ?? sp.tipo);
+
+  const waBase = SOCIALS.find((s) => s.id === "whatsapp")?.url || "https://wa.me/523231000781";
+  const instagramUrl = SOCIALS.find((s) => s.id === "instagram")?.url || "";
+  const waHelp = `${waBase}?text=${encodeURIComponent("¡Hola! Necesito ayuda para descargar la app de Coco.")}`;
+
+  return (
+    <section className="storepage">
+      <Ojo className="ojo storepage__ojo1" size={420} colors={PALETTES.calido} sticks rotate={16} />
+      <Ojo className="ojo storepage__ojo2" size={54} colors={PALETTES.frio} rotate={-14} />
+      <div className="wrap storepage__in">
+        <h1>Descarga Coco</h1>
+        <p className="lead">
+          Elige tu app y entra a la tienda de tu teléfono: en Android te llevamos a Google Play y en iPhone o iPad al App Store.
+        </p>
+
+        <StorePicker
+          apps={APPS}
+          initialPlatform={initialPlatform}
+          initialDetected={initialDetected}
+          highlightApp={highlightApp}
+          waBase={waBase}
+          instagramUrl={instagramUrl}
+        />
+
+        <div className="storehelp">
+          <h2>¿Te ayudamos a instalarla?</h2>
+          <p className="lead">
+            Escríbenos por WhatsApp al <strong>323 100 0781</strong> o a <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> y te ayudamos con gusto.
+          </p>
+          <div className="storehelp__cta">
+            <a className="btn btn--sm" href={waHelp} target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </a>
+            <Link className="btn btn--ghost btn--sm" href="/registro">
+              Prerregistro
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
