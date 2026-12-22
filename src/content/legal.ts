@@ -161,3 +161,40 @@ export const TERMS: LegalDoc = {
     },
   ],
 };
+
+export const COPYRIGHT: LegalDoc = {
+  title: "Derechos de autor",
+  intro: "© Coco. Todos los derechos reservados.",
+  sections: [
+    {
+      heading: "1. Titularidad",
+      body:
+        "Las aplicaciones Coco, Coco Negocios y Coco Repartidor, este sitio web y todo su contenido (código, diseño, interfaz, textos, logotipos, nombre, ilustraciones y demás materiales) son propiedad de Coco o de sus licenciantes y están protegidos por la Ley Federal del Derecho de Autor, la Ley Federal de Protección a la Propiedad Industrial y los tratados internacionales aplicables.",
+    },
+    {
+      heading: "2. Uso permitido",
+      body:
+        "Puedes usar las aplicaciones y el sitio para los fines para los que fueron creados. No puedes copiar, modificar, distribuir, vender, descompilar ni crear obras derivadas de ellos, ni usar el nombre o los logotipos de Coco sin autorización previa y por escrito.",
+    },
+    {
+      heading: "3. Contenido de los negocios y usuarios",
+      body:
+        "Las imágenes, nombres, descripciones y catálogos que los negocios publican, así como las fotos y demás contenido que subes, siguen siendo tuyos. Al publicarlos en Coco nos autorizas a mostrarlos dentro de la plataforma únicamente para prestar el servicio. Eres responsable de contar con los derechos sobre lo que subes.",
+    },
+    {
+      heading: "4. Marcas",
+      body:
+        "«Coco» y sus logotipos son marcas de sus titulares. Otras marcas o nombres que aparezcan pertenecen a sus respectivos dueños.",
+    },
+    {
+      heading: "5. Software de terceros",
+      body:
+        "Coco usa software de código abierto y servicios de terceros, que conservan sus propias licencias y derechos.",
+    },
+    {
+      heading: "6. Infracciones",
+      body:
+        "Si crees que contenido publicado en Coco infringe tus derechos, escríbenos a support@mannlex21.dev con tu nombre, la descripción de la obra, dónde aparece y una declaración de que eres el titular o actúas en su nombre. Revisaremos el aviso y, de ser procedente, retiraremos el contenido.",
+    },
+  ],
+};

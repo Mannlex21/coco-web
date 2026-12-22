@@ -50,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/contacto">Contacto</Link>
               <Link href="/privacidad">Política de privacidad</Link>
               <Link href="/terminos">Términos y condiciones</Link>
+              <Link href="/copyright">Derechos de autor</Link>
               <Link href="/eliminar-cuenta">Eliminar mi cuenta</Link>
               <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
             </nav>
