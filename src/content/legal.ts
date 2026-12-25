@@ -155,7 +155,29 @@ export const TERMS: LegalDoc = {
         "No puedes usar Coco para actividades ilegales, publicar contenido engañoso u ofensivo, ni intentar vulnerar la plataforma. Podemos limitar o suspender cuentas que lo hagan.",
     },
     {
-      heading: "14. Cambios y contacto",
+      heading: "14. Productos y contenido prohibidos",
+      body:
+        "No se puede publicar, vender ni pedir por Coco, incluidos los mandados:\n" +
+        "• Drogas ilegales y productos derivados de ellas.\n" +
+        "• Medicamentos que requieren receta médica y sustancias controladas.\n" +
+        "• Armas, municiones, explosivos y pirotecnia.\n" +
+        "• Contenido o productos sexuales para adultos.\n" +
+        "• Cigarrillos electrónicos y vapeadores.\n" +
+        "• Mercancía robada, falsificada o que no tengas derecho a vender, y animales silvestres.\n" +
+        "• Cualquier otro producto o servicio prohibido por la ley en México.\n" +
+        "Las bebidas alcohólicas solo las puede publicar un negocio autorizado por Coco, con sus permisos vigentes, y solo se entregan a mayores de edad.\n" +
+        "Las fotos, nombres y descripciones deben corresponder a lo que se vende y no pueden incluir desnudos, violencia, odio ni datos de otras personas.",
+    },
+    {
+      heading: "15. Reportes, advertencias y suspensión",
+      body:
+        "Los productos se publican sin revisión previa: el negocio responde por lo que publica. Cualquier cliente puede reportar un producto o un negocio desde la app.\n" +
+        "Coco puede, al revisar un reporte o por su cuenta, ocultar o eliminar productos, secciones, extras, fotos o textos, y avisará al negocio con el motivo. Algunas palabras no se pueden usar en el catálogo.\n" +
+        "Según la gravedad y la repetición, Coco puede enviar una advertencia, suspender el negocio o la cuenta, o darlos de baja. Una falta grave (por ejemplo, drogas, armas o contenido sexual con menores) causa la baja inmediata, sin advertencia previa, y puede denunciarse a las autoridades.\n" +
+        "Si crees que una medida fue un error, escribe a support@mannlex21.dev.",
+    },
+    {
+      heading: "16. Cambios y contacto",
       body:
         "Podemos actualizar estos términos; los cambios importantes se avisarán en la app. Seguir usando Coco después de un cambio implica aceptarlo. Contacto: support@mannlex21.dev.",
     },
