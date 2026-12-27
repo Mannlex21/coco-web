@@ -1,6 +1,7 @@
 import type { AppId } from "@/lib/config";
 
-export type StorePlatform = "android" | "apple";
+/** Dónde se quiere usar la app. El User-Agent solo distingue Android e iOS; «web» se elige a mano. */
+export type StorePlatform = "android" | "apple" | "web";
 
 export interface PlatformGuess {
   platform: StorePlatform;
@@ -35,11 +36,12 @@ export function platformOnClient(): PlatformGuess {
   return platformFromUserAgent(ua);
 }
 
-/** Permite forzar la tienda con ?os=android o ?os=apple (útil en enlaces compartidos). */
+/** Permite forzar la pestaña con ?os=android, ?os=ios o ?os=web (útil en enlaces compartidos). */
 export function parseOsParam(raw: string | undefined): StorePlatform | null {
   const v = (raw ?? "").trim().toLowerCase();
   if (v === "android" || v === "play" || v === "googleplay" || v === "google-play") return "android";
   if (v === "apple" || v === "ios" || v === "iphone" || v === "ipad" || v === "appstore" || v === "app-store") return "apple";
+  if (v === "web") return "web";
   return null;
 }
 

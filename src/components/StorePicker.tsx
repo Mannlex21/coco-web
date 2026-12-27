@@ -24,6 +24,22 @@ function PlayGlyph() {
 }
 
 /* Logos monocromos (usan currentColor: negros en botones claros, blancos sobre oscuros). */
+function WebGlyph() {
+  return (
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z" />
+    </svg>
+  );
+}
+
+/* Cada pestaña: qué botón muestran las tarjetas y cómo se nombra en los textos. */
+const PLATFORMS = {
+  android: { kind: "play", url: "playUrl", tab: "Android", store: "Google Play", Glyph: PlayGlyph },
+  apple: { kind: "apple", url: "appStoreUrl", tab: "iOS", store: "App Store", Glyph: PhoneGlyph },
+  web: { kind: "web", url: "webUrl", tab: "Web", store: "Página web", Glyph: WebGlyph },
+} as const;
+
 function WhatsAppLogo() {
   return (
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -52,16 +68,18 @@ interface Props {
   apps: AppInfo[];
   initialPlatform: StorePlatform;
   initialDetected: boolean;
+  /** La pestaña vino en el enlace (?os=): no la cambia la detección. */
+  forced: boolean;
   highlightApp: AppId | null;
   waBase: string;
   facebookUrl: string;
   instagramUrl: string;
 }
 
-export function StorePicker({ apps, initialPlatform, initialDetected, highlightApp, waBase, facebookUrl, instagramUrl }: Props) {
+export function StorePicker({ apps, initialPlatform, initialDetected, forced, highlightApp, waBase, facebookUrl, instagramUrl }: Props) {
   const [platform, setPlatform] = useState<StorePlatform>(initialPlatform);
   const [detected, setDetected] = useState<boolean>(initialDetected);
-  const manual = useRef(false);
+  const manual = useRef(forced);
 
   // Confirma en el dispositivo (por ejemplo iPad con User-Agent de Mac); no pisa una elección manual.
   useEffect(() => {
@@ -77,20 +95,21 @@ export function StorePicker({ apps, initialPlatform, initialDetected, highlightA
     setDetected(false);
   }
 
-  const storeKind: "play" | "apple" = platform === "android" ? "play" : "apple";
-  const storeName = platform === "android" ? "Google Play" : "App Store";
-  const osLabel = platform === "android" ? "Android" : "iPhone o iPad";
+  const { kind: storeKind, url, store: storeName, tab: osLabel } = PLATFORMS[platform];
+  const isWeb = platform === "web";
 
   const ordered = highlightApp ? [...apps].sort((a, b) => (a.id === highlightApp ? -1 : b.id === highlightApp ? 1 : 0)) : apps;
-  const isLive = (app: AppInfo) => Boolean(platform === "android" ? app.playUrl : app.appStoreUrl);
+  const isLive = (app: AppInfo) => Boolean(app[url]);
   const liveCount = ordered.filter(isLive).length;
   const allLive = liveCount === ordered.length;
 
   const helper = detected
     ? `Detectamos que estás en ${osLabel}: te mostramos ${storeName}.`
-    : platform === "android"
-      ? "Te mostramos los botones de Google Play (Android). Si usas iPhone o iPad, toca App Store."
-      : "Te mostramos los botones de App Store (iPhone y iPad). Si usas Android, toca Google Play.";
+    : {
+        android: "Te mostramos los botones de Google Play (Android). Si usas iOS, toca App Store.",
+        apple: "Te mostramos los botones de App Store (iOS). Si usas Android, toca Google Play.",
+        web: "Te mostramos los botones de la página web: se usa desde el navegador, sin instalar nada.",
+      }[platform];
 
   const waHref = (text: string) => `${waBase}?text=${encodeURIComponent(text)}`;
 
@@ -98,20 +117,18 @@ export function StorePicker({ apps, initialPlatform, initialDetected, highlightA
     <>
       <div className="os-select" role="group" aria-label="Elige la tienda de tu teléfono">
         <div className="os-tabs">
-          <button type="button" className="os-tab" aria-pressed={platform === "android"} onClick={() => choose("android")}>
-            <PlayGlyph />
-            <span className="os-tab__text">
-              <strong>Android</strong>
-              <small>Google Play</small>
-            </span>
-          </button>
-          <button type="button" className="os-tab" aria-pressed={platform === "apple"} onClick={() => choose("apple")}>
-            <PhoneGlyph />
-            <span className="os-tab__text">
-              <strong>iPhone / iPad</strong>
-              <small>App Store</small>
-            </span>
-          </button>
+          {(Object.keys(PLATFORMS) as StorePlatform[]).map((id) => {
+            const { tab, store, Glyph } = PLATFORMS[id];
+            return (
+              <button type="button" className="os-tab" key={id} aria-pressed={platform === id} onClick={() => choose(id)}>
+                <Glyph />
+                <span className="os-tab__text">
+                  <strong>{tab}</strong>
+                  <small>{store}</small>
+                </span>
+              </button>
+            );
+          })}
         </div>
         <p className="os-helper" aria-live="polite">
           {helper}
@@ -122,11 +139,15 @@ export function StorePicker({ apps, initialPlatform, initialDetected, highlightA
         <div className="store-note" role="note">
           {liveCount === 0 ? (
             <p>
-              <strong>Ya casi abrimos.</strong> Estamos en la revisión final con las tiendas para que la app se pueda descargar al público. Cuando {storeName} habilite la ficha, el botón te llevará directo a bajarla. Mientras tanto puedes registrarte o pedirnos que te avisemos por WhatsApp.
+              <strong>Ya casi abrimos.</strong>{" "}
+              {isWeb
+                ? "Estamos preparando la versión web. Cuando esté lista, el botón te llevará directo a ella."
+                : `Estamos en la revisión final con las tiendas para que la app se pueda descargar al público. Cuando ${storeName} habilite la ficha, el botón te llevará directo a bajarla.`}{" "}
+              Mientras tanto puedes registrarte o pedirnos que te avisemos por WhatsApp.
             </p>
           ) : (
             <p>
-              Las apps con botón oscuro ya se pueden descargar en {storeName}. Las que dicen «Próximamente» están por habilitarse; escríbenos por WhatsApp y te avisamos apenas estén.
+              Las apps con botón oscuro ya se pueden {isWeb ? "usar en la página web" : `descargar en ${storeName}`}. Las que dicen «Próximamente» están por habilitarse; escríbenos por WhatsApp y te avisamos apenas estén.
             </p>
           )}
         </div>
@@ -152,9 +173,8 @@ export function StorePicker({ apps, initialPlatform, initialDetected, highlightA
               <p className="storecard__blurb">{app.blurb}</p>
 
               <div className="storecard__actions">
-                <div className="stores stores--card">
+                <div className="stores stores--one">
                   <StoreLink app={app} kind={storeKind} className="store--lg" />
-                  <StoreLink app={app} kind="web" className="store--lg" />
                 </div>
 
                 {!live && (
@@ -166,7 +186,7 @@ export function StorePicker({ apps, initialPlatform, initialDetected, highlightA
                         </Link>
                         <a
                           className="btn btn--ghost btn--sm"
-                          href={waHref(`¡Hola! Quiero que me avisen cuando pueda descargar ${app.name} en ${storeName}.`)}
+                          href={waHref(`¡Hola! Quiero que me avisen cuando pueda ${isWeb ? `usar ${app.name} en la página web` : `descargar ${app.name} en ${storeName}`}.`)}
                           target="_blank"
                           rel="noopener noreferrer"
                         >

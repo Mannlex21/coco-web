@@ -8,7 +8,7 @@ import { StorePicker } from "@/components/StorePicker";
 
 export const metadata: Metadata = {
   title: "Descarga la app",
-  description: "Descarga Coco, Coco Negocios y Coco Repartidor desde Google Play en Android o desde el App Store en iPhone y iPad.",
+  description: "Descarga Coco, Coco Negocios y Coco Repartidor desde Google Play en Android o desde el App Store en iOS, o úsalas en la página web.",
 };
 
 export default async function StorePage({ searchParams }: { searchParams: Promise<{ os?: string; app?: string; tipo?: string }> }) {
@@ -33,13 +33,14 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
       <div className="wrap storepage__in">
         <h1>Descarga Coco</h1>
         <p className="lead">
-          Elige tu app y entra a la tienda de tu teléfono: en Android te llevamos a Google Play y en iPhone o iPad al App Store.
+          Elige tu app y dónde quieres usarla: Google Play en Android, App Store en iOS o la página web.
         </p>
 
         <StorePicker
           apps={APPS}
           initialPlatform={initialPlatform}
           initialDetected={initialDetected}
+          forced={osParam !== null}
           highlightApp={highlightApp}
           waBase={waBase}
           facebookUrl={facebookUrl}

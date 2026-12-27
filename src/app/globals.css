@@ -177,7 +177,7 @@ main { overflow-x: clip; }
 
 .os-select { margin-top: 22px; position: relative; z-index: 1; }
 .os-helper { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); }
-.os-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; }
+.os-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
 .os-tab { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #cfcac4; background: #fff; color: var(--ink); font: inherit; cursor: pointer; text-align: left; }
 .os-tab svg { flex: none; }
 .os-tab__text { display: grid; line-height: 1.2; }
@@ -200,10 +200,10 @@ main { overflow-x: clip; }
 .storecard__tagline { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
 .storecard__blurb { color: #3b3631; font-size: 0.95rem; margin-bottom: 18px; flex: 1; }
 .storecard__actions { margin-top: auto; }
-.stores--card { gap: 8px; }
-.stores--card .store { flex: 1 1 130px; justify-content: center; }
-.store--lg { padding: 12px 8px; gap: 8px; }
-.store--lg svg { width: 22px; height: 22px; flex: none; }
+.stores--one { display: block; }
+.stores--one .store { width: 100%; justify-content: center; }
+.store--lg { padding: 13px 18px; font-size: 1.05rem; gap: 12px; }
+.store--lg svg { width: 24px; height: 24px; }
 .storecard__alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .storecard__alt .btn--sm { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.85rem; padding: 9px 8px; text-align: center; white-space: nowrap; }
 .btn--sm { padding: 9px 14px; font-size: 0.88rem; border-width: 1.5px; }
