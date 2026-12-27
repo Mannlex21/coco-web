@@ -200,10 +200,10 @@ main { overflow-x: clip; }
 .storecard__tagline { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
 .storecard__blurb { color: #3b3631; font-size: 0.95rem; margin-bottom: 18px; flex: 1; }
 .storecard__actions { margin-top: auto; }
-.stores--one { display: block; }
-.stores--one .store { width: 100%; justify-content: center; }
-.store--lg { padding: 13px 18px; font-size: 1.05rem; gap: 12px; }
-.store--lg svg { width: 24px; height: 24px; }
+.stores--card { gap: 8px; }
+.stores--card .store { flex: 1 1 130px; justify-content: center; }
+.store--lg { padding: 12px 8px; gap: 8px; }
+.store--lg svg { width: 22px; height: 22px; flex: none; }
 .storecard__alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .storecard__alt .btn--sm { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.85rem; padding: 9px 8px; text-align: center; white-space: nowrap; }
 .btn--sm { padding: 9px 14px; font-size: 0.88rem; border-width: 1.5px; }

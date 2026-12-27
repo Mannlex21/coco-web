@@ -152,8 +152,9 @@ export function StorePicker({ apps, initialPlatform, initialDetected, highlightA
               <p className="storecard__blurb">{app.blurb}</p>
 
               <div className="storecard__actions">
-                <div className="stores stores--one">
+                <div className="stores stores--card">
                   <StoreLink app={app} kind={storeKind} className="store--lg" />
+                  <StoreLink app={app} kind="web" className="store--lg" />
                 </div>
 
                 {!live && (
