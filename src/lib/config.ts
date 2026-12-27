@@ -2,7 +2,7 @@ export const SITE = {
   name: "Coco",
   url: "https://coco.mannlex21.dev",
   supportEmail: "support@mannlex21.dev",
-  legalUpdated: "16 de diciembre de 2026",
+  legalUpdated: "25 de diciembre de 2026",
 } as const;
 
 export type AppId = "client" | "business" | "driver";
