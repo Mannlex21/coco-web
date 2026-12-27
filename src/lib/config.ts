@@ -21,6 +21,8 @@ export interface AppInfo {
 }
 
 // Los enlaces vienen de variables de entorno; vacío = «Próximamente».
+// Las apps web llevan además candado: sin NEXT_PUBLIC_WEB_OPEN=true su enlace queda vacío.
+const WEB_OPEN = process.env.NEXT_PUBLIC_WEB_OPEN === "true";
 export const APPS: AppInfo[] = [
   {
     id: "client",
@@ -32,7 +34,7 @@ export const APPS: AppInfo[] = [
     features: ["Menús con fotos y extras a tu gusto", "Envío a domicilio o recoger en el negocio", "Mandados: que alguien lo haga por ti", "Sigue tu pedido en tiempo real"],
     playUrl: process.env.NEXT_PUBLIC_PLAY_URL_CLIENT ?? "",
     appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_CLIENT ?? "",
-    webUrl: process.env.NEXT_PUBLIC_WEB_URL_CLIENT ?? "",
+    webUrl: WEB_OPEN ? (process.env.NEXT_PUBLIC_WEB_URL_CLIENT ?? "") : "",
   },
   {
     id: "business",
@@ -44,7 +46,7 @@ export const APPS: AppInfo[] = [
     features: ["Pedidos con aviso inmediato", "Catálogo con secciones, extras y fotos", "Repartidores propios o independientes", "Control del efectivo y de tus ventas"],
     playUrl: process.env.NEXT_PUBLIC_PLAY_URL_BUSINESS ?? "",
     appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_BUSINESS ?? "",
-    webUrl: process.env.NEXT_PUBLIC_WEB_URL_BUSINESS ?? "",
+    webUrl: WEB_OPEN ? (process.env.NEXT_PUBLIC_WEB_URL_BUSINESS ?? "") : "",
   },
   {
     id: "driver",
@@ -56,7 +58,7 @@ export const APPS: AppInfo[] = [
     features: ["Conéctate y recibe ofertas de entrega", "Ves lo que ganas antes de aceptar", "Ruta, llamada y WhatsApp en cada pedido", "Tus entregas y ganancias del día, semana y mes"],
     playUrl: process.env.NEXT_PUBLIC_PLAY_URL_DRIVER ?? "",
     appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_DRIVER ?? "",
-    webUrl: process.env.NEXT_PUBLIC_WEB_URL_DRIVER ?? "",
+    webUrl: WEB_OPEN ? (process.env.NEXT_PUBLIC_WEB_URL_DRIVER ?? "") : "",
   },
 ];
 
