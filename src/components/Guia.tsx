@@ -45,13 +45,14 @@ export function Menus() {
   const [g, setG] = useState(GIROS[0]);
   return (
     <>
-      <div className="guia__giros" role="group" aria-label="Tipo de negocio">
-        {GIROS.map((x) => (
-          <button type="button" key={x.nombre} aria-pressed={x === g} onClick={() => setG(x)}>
-            {x.nombre}
-          </button>
-        ))}
-      </div>
+      <label className="guia__giro">
+        Tipo de negocio
+        <select value={g.nombre} onChange={(e) => setG(GIROS.find((x) => x.nombre === e.target.value)!)}>
+          {GIROS.map((x) => (
+            <option key={x.nombre}>{x.nombre}</option>
+          ))}
+        </select>
+      </label>
       <div className="guia__dos" aria-live="polite">
         <div className="guia__card">
           <h2>Pasos</h2>
@@ -80,6 +81,7 @@ export function Menus() {
           ))}
         </div>
       </div>
+      {g.nota && <p className="guia__tip">{g.nota}</p>}
     </>
   );
 }
