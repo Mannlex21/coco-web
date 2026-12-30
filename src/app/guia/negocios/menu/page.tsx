@@ -9,11 +9,8 @@ export default function Page() {
     <section className="wrap guia" style={{ ["--role" as string]: "#FF6B4A" }}>
       <GuiaTabs actual="Menú" />
       <h1>¿Cómo armo mi menú?</h1>
-      <p className="lead">Elige tu tipo de negocio. Los precios son solo de ejemplo.</p>
+      <p className="lead">Elige tu tipo de negocio y sigue los pasos tal cual. Lo que va en «negritas» es un botón o un campo de la app. Los precios son solo de ejemplo.</p>
       <Menus />
-      <p className="guia__tip">
-        Inventario, variantes, mayoreo y encargos se activan al editar un producto, en «Agregar propiedades» (botón +). Los grupos de modificadores se crean en Catálogo → «Grupo de modificadores».
-      </p>
     </section>
   );
 }
