@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { GIROS, pasosMenu, type Paso } from "@/content/guia";
 
 export function Pasos({ pasos }: { pasos: Paso[] }) {
@@ -11,6 +11,12 @@ export function Pasos({ pasos }: { pasos: Paso[] }) {
   const web = ancha ? p.web : undefined;
   const img = `/guia/${web?.img ?? p.img}.webp`;
   const marca = web?.marca ?? p.marca;
+  const inicio = useRef<HTMLParagraphElement>(null);
+  // En celular los botones van debajo de la imagen: al cambiar de paso se regresa a su inicio.
+  const ir = (n: number) => {
+    setI(n);
+    if (inicio.current && inicio.current.getBoundingClientRect().top < 0) inicio.current.scrollIntoView();
+  };
   return (
     <>
       <div className="ver" role="radiogroup" aria-label="Ver pantallas de">
@@ -21,28 +27,15 @@ export function Pasos({ pasos }: { pasos: Paso[] }) {
           </label>
         ))}
       </div>
-      <p className="muted" aria-live="polite">
+      <p ref={inicio} className="muted guia__cuenta" aria-live="polite">
         Paso {i + 1} de {pasos.length}
       </p>
       <progress className="guia__prog" value={i + 1} max={pasos.length} aria-label="Avance" />
       <div className={web ? "guia__card guia__paso guia__paso--web" : "guia__card guia__paso"}>
-        <div>
+        <div className="guia__texto">
           <h2>{p.titulo}</h2>
           <p>{web?.texto ?? p.texto}</p>
           <p className="guia__tip">{p.consejo}</p>
-          {p.enlace && (
-            <p>
-              <Link href={p.enlace.href}>{p.enlace.texto} →</Link>
-            </p>
-          )}
-          <div className="guia__nav">
-            <button type="button" className="btn btn--ghost" onClick={() => setI(i - 1)} disabled={i === 0}>
-              Anterior
-            </button>
-            <button type="button" className="btn" onClick={() => setI(i === pasos.length - 1 ? 0 : i + 1)}>
-              {i === pasos.length - 1 ? "Volver al inicio" : "Siguiente"}
-            </button>
-          </div>
         </div>
         <figure className="guia__vista">
           <div className={web ? "guia__pantalla" : "guia__tel"}>
@@ -61,6 +54,19 @@ export function Pasos({ pasos }: { pasos: Paso[] }) {
             </figcaption>
           )}
         </figure>
+        <div className="guia__nav">
+          <button type="button" className="btn btn--ghost" onClick={() => ir(i - 1)} disabled={i === 0}>
+            Anterior
+          </button>
+          <button type="button" className="btn" onClick={() => ir(i === pasos.length - 1 ? 0 : i + 1)}>
+            {i === pasos.length - 1 ? "Volver al inicio" : "Siguiente"}
+          </button>
+        </div>
+        {p.enlace && (
+          <p className="guia__enlace">
+            <Link href={p.enlace.href}>{p.enlace.texto} →</Link>
+          </p>
+        )}
       </div>
     </>
   );

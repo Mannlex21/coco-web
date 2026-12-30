@@ -256,7 +256,9 @@ main { overflow-x: clip; }
 .guia__pantalla .guia__marca { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
 .guia__prog { width: 100%; height: 10px; accent-color: var(--role); }
 .guia__tip { border-left: 5px solid #ffb547; background: #fff8ec; border-radius: 10px; padding: 10px 14px; margin-top: 16px; }
-.guia__nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.guia__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.guia__enlace { margin: 0; text-align: center; }
+.guia__cuenta { scroll-margin-top: 96px; }
 .guia__nav .btn:disabled { opacity: 0.4; cursor: default; }
 .guia__tel { position: relative; width: 100%; max-width: 270px; margin: 0 auto; border: 8px solid var(--ink); border-radius: 34px; overflow: hidden; }
 .guia__tel img { display: block; width: 100%; height: auto; }
@@ -282,4 +284,13 @@ main { overflow-x: clip; }
 .guia__capturas figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
 .guia__marco { background: var(--role); border-radius: 14px; margin: 0 auto; }
 .guia__elige { display: block; text-decoration: none; color: var(--ink); border-top: 8px solid var(--role); }
-@media (max-width: 760px) { .guia__paso, .guia__dos, .guia__tres { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .guia__paso, .guia__dos, .guia__tres { grid-template-columns: minmax(0, 1fr); } .guia__paso { gap: 16px; } }
+/* En pantalla grande los botones y el enlace siguen junto al texto; en celular van debajo de la imagen (orden del HTML). */
+@media (min-width: 761px) {
+  .guia__paso { grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: ". vista" "texto vista" "nav vista" "enlace vista" ". vista"; row-gap: 0; }
+  .guia__paso--web { grid-template-rows: none; grid-template-areas: "texto" "nav" "enlace" "vista"; row-gap: 16px; }
+  .guia__texto { grid-area: texto; }
+  .guia__vista { grid-area: vista; }
+  .guia__nav { grid-area: nav; justify-content: flex-start; margin-top: 8px; }
+  .guia__enlace { grid-area: enlace; text-align: left; margin-top: 16px; }
+}
