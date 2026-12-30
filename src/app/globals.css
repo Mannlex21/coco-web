@@ -67,6 +67,7 @@ p { margin: 0 0 1rem; }
 .app { padding: 56px 0; }
 .app:nth-child(odd) { background: #fff; }
 .app__in { display: grid; gap: 40px; align-items: center; grid-template-columns: 1.1fr 1fr; }
+.app__in--rev { grid-template-columns: 1fr 1.1fr; }
 .app__in--rev .app__text { order: 2; }
 @media (max-width: 820px) { .app__in { grid-template-columns: 1fr; } .app__in--rev .app__text { order: 0; } }
 .app__tag { display: inline-block; background: var(--role); color: #fff; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
