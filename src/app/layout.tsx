@@ -28,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="nav" aria-label="Principal">
               <Link href="/#apps">Apps</Link>
+              <Link href="/guia">Guía</Link>
               <Link href="/privacidad">Privacidad</Link>
               <Link href="/contacto">Contacto</Link>
               <Link href="/registro" className="btn nav__cta">
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <nav className="footer__links" aria-label="Legal">
               <Link href="/registro">Registra tu negocio o repartidor</Link>
+              <Link href="/guia">Guía para negocios y repartidores</Link>
               <Link href="/contacto">Contacto</Link>
               <Link href="/privacidad">Política de privacidad</Link>
               <Link href="/terminos">Términos y condiciones</Link>
