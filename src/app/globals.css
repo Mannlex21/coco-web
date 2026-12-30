@@ -76,8 +76,19 @@ p { margin: 0 0 1rem; }
 .ticks { list-style: none; padding: 0; margin: 16px 0 24px; display: grid; gap: 8px; }
 .ticks li { padding-left: 28px; position: relative; font-weight: 500; }
 .ticks li::before { content: ""; position: absolute; left: 4px; top: 0.55em; width: 10px; height: 10px; background: var(--role); transform: rotate(45deg); }
-.app__shots { display: flex; gap: 16px; justify-content: center; }
-.shot { width: min(46%, 270px); border-radius: 24px; box-shadow: 0 10px 30px rgba(22, 20, 18, 0.18); }
+.app__shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: center; }
+.ver { display: inline-flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+.ver label { cursor: pointer; }
+.ver input { position: absolute; opacity: 0; }
+.ver span { display: block; padding: 6px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }
+.ver input:checked + span { background: var(--ink); color: #fff; }
+.ver input:focus-visible + span { outline: 2px solid var(--role); outline-offset: 2px; }
+.shots--cel { display: flex; gap: 16px; justify-content: center; align-items: flex-start; width: 100%; }
+.shots--tab { display: none; gap: 16px; width: 100%; max-width: 560px; }
+.shot-tab { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 30px rgba(22, 20, 18, 0.18); }
+.app__shots:has(input[value="tablet"]:checked) .shots--cel { display: none; }
+.app__shots:has(input[value="tablet"]:checked) .shots--tab { display: grid; }
+.shot { width: min(46%, 270px); height: auto; border-radius: 24px; box-shadow: 0 10px 30px rgba(22, 20, 18, 0.18); }
 .shot--b { margin-top: 40px; }
 
 /* Tiendas */

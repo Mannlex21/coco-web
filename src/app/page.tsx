@@ -71,17 +71,32 @@ export default function Home() {
                 <StoreButtons app={app} />
               </div>
               <div className="app__shots">
-                {[1, 2].map((n) => (
-                  <img
-                    key={n}
-                    src={`/screens/${app.id}-${n}.webp`}
-                    alt={`Capturas de ${app.name}`}
-                    width={270}
-                    height={480}
-                    loading="lazy"
-                    className={n === 2 ? "shot shot--b" : "shot"}
-                  />
-                ))}
+                <div className="ver" role="radiogroup" aria-label={`Ver ${app.name} en`}>
+                  {(["celular", "tablet"] as const).map((v) => (
+                    <label key={v}>
+                      <input type="radio" name={`ver-${app.id}`} value={v} defaultChecked={v === "celular"} />
+                      <span>{v === "celular" ? "Celular" : "Tablet"}</span>
+                    </label>
+                  ))}
+                </div>
+                <div className="shots shots--cel">
+                  {[1, 2].map((n) => (
+                    <img
+                      key={n}
+                      src={`/screens/${app.id}-${n}.webp`}
+                      alt={`${app.name} en celular, pantalla ${n}`}
+                      width={270}
+                      height={587}
+                      loading="lazy"
+                      className={n === 2 ? "shot shot--b" : "shot"}
+                    />
+                  ))}
+                </div>
+                <div className="shots shots--tab">
+                  {[1, 2].map((n) => (
+                    <img key={n} src={`/screens/${app.id}-tablet-${n}.webp`} alt={`${app.name} en tablet, pantalla ${n}`} width={1100} height={619} loading="lazy" className="shot-tab" />
+                  ))}
+                </div>
               </div>
             </div>
           </article>
