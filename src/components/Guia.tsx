@@ -12,7 +12,7 @@ export function Pasos({ pasos }: { pasos: Paso[] }) {
   const img = `/guia/${web?.img ?? p.img}.webp`;
   const marca = web?.marca ?? p.marca;
   const inicio = useRef<HTMLParagraphElement>(null);
-  // En celular los botones van debajo de la imagen: al cambiar de paso se regresa a su inicio.
+  // Con la captura en medio los botones quedan debajo: al cambiar de paso se regresa a su inicio.
   const ir = (n: number) => {
     setI(n);
     if (inicio.current && inicio.current.getBoundingClientRect().top < 0) inicio.current.scrollIntoView();

@@ -283,10 +283,15 @@ main { overflow-x: clip; }
 @media (max-width: 760px) { .guia__paso, .guia__dos, .guia__tres { grid-template-columns: minmax(0, 1fr); } .guia__paso { gap: 16px; } }
 /* En pantalla grande los botones y el enlace siguen junto al texto; en celular van debajo de la imagen (orden del HTML). */
 @media (min-width: 761px) {
-  .guia__paso { grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: ". vista" "texto vista" "nav vista" "enlace vista" ". vista"; row-gap: 0; }
-  .guia__paso--web { grid-template-rows: none; grid-template-areas: "texto" "nav" "enlace" "vista"; row-gap: 16px; }
+  .guia__paso { grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: "vista ." "vista texto" "vista nav" "vista enlace" "vista ."; row-gap: 0; }
+  /* El celular a la izquierda y el texto con sus botones a la derecha. */
+  .guia__paso:not(.guia__paso--web) { grid-template-columns: 270px minmax(0, 1fr); }
+  .guia__paso--web { grid-template-rows: none; grid-template-areas: "texto" "vista" "nav" "enlace"; row-gap: 16px; }
   .guia__texto { grid-area: texto; }
   .guia__vista { grid-area: vista; }
   .guia__nav { grid-area: nav; justify-content: flex-start; margin-top: 8px; }
   .guia__enlace { grid-area: enlace; text-align: left; margin-top: 16px; }
+  /* Con la captura grande, los botones y el enlace van debajo de ella, centrados. */
+  .guia__paso--web .guia__nav { justify-content: center; margin-top: 0; }
+  .guia__paso--web .guia__enlace { text-align: center; margin-top: 0; }
 }
