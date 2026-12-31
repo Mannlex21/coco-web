@@ -1,8 +1,11 @@
 import Link from "next/link";
-import { APPS } from "@/lib/config";
+import { APPS, type AppId } from "@/lib/config";
 import { Ojo, PALETTES, rolePalette } from "@/components/Ojo";
 import { StoreButtons } from "@/components/StoreButtons";
 import { Wordmark } from "@/components/Wordmark";
+
+// Directo a crear la cuenta en la app web; sin enlace activo, a la tienda.
+const signup = (id: AppId) => APPS.find((a) => a.id === id)?.webUrl || "/store?os=web";
 
 const STEPS = [
   { n: "1", title: "Elige", text: "Explora negocios locales: comida, tiendas, servicios y mandados." },
@@ -28,12 +31,12 @@ export default function Home() {
             Coco conecta a los negocios de tu localidad con quienes los visitan y con quienes reparten. Tres apps, una sola comunidad.
           </p>
           <div className="hero__cta">
-            <Link className="btn" href="/registro">
+            <a className="btn" href={signup("business")}>
               Registra tu negocio
-            </Link>
-            <Link className="btn btn--ghost" href="/registro?tipo=repartidor">
+            </a>
+            <a className="btn btn--ghost" href={signup("driver")}>
               Quiero repartir
-            </Link>
+            </a>
           </div>
         </div>
       </section>

@@ -1,6 +1,5 @@
 ﻿"use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { AppId, AppInfo } from "@/lib/config";
 import { platformOnClient, type StorePlatform } from "@/lib/platform";
@@ -143,7 +142,7 @@ export function StorePicker({ apps, initialPlatform, initialDetected, forced, hi
               {isWeb
                 ? "Estamos preparando la versión web. Cuando esté lista, el botón te llevará directo a ella."
                 : `Estamos en la revisión final con las tiendas para que la app se pueda descargar al público. Cuando ${storeName} habilite la ficha, el botón te llevará directo a bajarla.`}{" "}
-              Mientras tanto puedes registrarte o pedirnos que te avisemos por WhatsApp.
+              Mientras tanto puedes registrarte en la web o pedirnos que te avisemos por WhatsApp.
             </p>
           ) : (
             <p>
@@ -181,9 +180,11 @@ export function StorePicker({ apps, initialPlatform, initialDetected, forced, hi
                   <>
                     {app.id !== "client" ? (
                       <div className="storecard__alt">
-                        <Link className="btn btn--ghost btn--sm" href={app.id === "driver" ? "/registro?tipo=repartidor" : "/registro"}>
-                          Regístrate
-                        </Link>
+                        {app.webUrl && (
+                          <a className="btn btn--ghost btn--sm" href={app.webUrl}>
+                          Regístrate en la web
+                        </a>
+                          )}
                         <a
                           className="btn btn--ghost btn--sm"
                           href={waHref(`¡Hola! Quiero que me avisen cuando pueda ${isWeb ? `usar ${app.name} en la página web` : `descargar ${app.name} en ${storeName}`}.`)}

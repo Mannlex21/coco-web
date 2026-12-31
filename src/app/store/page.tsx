@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { headers } from "next/headers";
 import { APPS, SITE, SOCIALS } from "@/lib/config";
 import { parseAppParam, parseOsParam, platformFromUserAgent } from "@/lib/platform";
@@ -24,16 +23,18 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
   const waBase = SOCIALS.find((s) => s.id === "whatsapp")?.url || "https://wa.me/523231000781";
   const facebookUrl = SOCIALS.find((s) => s.id === "facebook")?.url || "";
   const instagramUrl = SOCIALS.find((s) => s.id === "instagram")?.url || "";
-  const waHelp = `${waBase}?text=${encodeURIComponent("¡Hola! Necesito ayuda para descargar la app de Coco.")}`;
+  const waHelp = `${waBase}?text=${encodeURIComponent(osParam === "web" ? "¡Hola! Necesito ayuda para registrarme en Coco." : "¡Hola! Necesito ayuda para descargar la app de Coco.")}`;
 
   return (
     <section className="storepage">
       <Ojo className="ojo storepage__ojo1" size={420} colors={PALETTES.calido} sticks rotate={16} />
       <Ojo className="ojo storepage__ojo2" size={54} colors={PALETTES.frio} rotate={-14} />
       <div className="wrap storepage__in">
-        <h1>Descarga Coco</h1>
+        <h1>{osParam === "web" ? "Regístrate en Coco" : "Descarga Coco"}</h1>
         <p className="lead">
-          Elige tu app y dónde quieres usarla: Google Play en Android, App Store en iOS o la página web.
+          {osParam === "web"
+            ? "Abre tu app en el navegador, sin instalar nada, y toca «Regístrate». Todavía no hay ventas: deja todo listo y te avisamos. Negocios y repartidores tienen 3 meses sin comisión desde la apertura o desde que se aprueba su cuenta."
+            : "Elige tu app y dónde quieres usarla: Google Play en Android, App Store en iOS o la página web."}
         </p>
 
         <StorePicker
@@ -48,7 +49,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
         />
 
         <div className="storehelp">
-          <h2>¿Te ayudamos a instalarla?</h2>
+          <h2>{osParam === "web" ? "¿Te ayudamos a registrarte?" : "¿Te ayudamos a instalarla?"}</h2>
           <p className="lead">
             Escríbenos por WhatsApp al <strong>323 100 0781</strong> o a <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> y te ayudamos con gusto.
           </p>
@@ -56,9 +57,6 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
             <a className="btn btn--sm" href={waHelp} target="_blank" rel="noopener noreferrer">
               Escribir por WhatsApp
             </a>
-            <Link className="btn btn--ghost btn--sm" href="/registro">
-              Regístrate
-            </Link>
           </div>
         </div>
       </div>

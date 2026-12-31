@@ -1,7 +1,6 @@
 import { SITE } from "@/lib/config";
 import { DELETION_APPS, type DeletionApp } from "@/lib/deletion";
 import { renderEmail } from "@/emails/render";
-import { VEHICLES, type Signup } from "@/lib/signup";
 
 // Envío con Resend por REST (sin dependencia). Es «lo mejor posible»: si falla, la solicitud ya quedó guardada.
 // Las plantillas viven en «templates emails» y se generan con `npm run emails`.
@@ -58,19 +57,4 @@ export async function notifyContact(c: { name: string; email: string; topic: str
     console.error("Correo de contacto no enviado", e);
     return false;
   }
-}
-
-/** Aviso a soporte de un registro anticipado (reutiliza la plantilla de contacto). El registro ya quedó guardado. */
-export async function notifySignup(s: Signup) {
-  const business = s.kind === "business";
-  const message = [
-    business ? `Negocio: ${s.business_name}` : `Vehículo: ${VEHICLES.find((v) => v.value === s.vehicle)?.label}`,
-    `Teléfono: ${s.phone}`,
-    `Lugar: ${[s.locality, s.city, s.postal_code && `CP ${s.postal_code}`].filter(Boolean).join(", ")}`,
-    s.offer && `Ofrece: ${s.offer}`,
-    s.comments && `Comentarios: ${s.comments}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-  await notifyContact({ name: s.name, email: s.email ?? "", topic: business ? "Registro de negocio" : "Registro de repartidor", message });
 }
