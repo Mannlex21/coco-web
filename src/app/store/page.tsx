@@ -23,7 +23,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
   const waBase = SOCIALS.find((s) => s.id === "whatsapp")?.url || "https://wa.me/523231000781";
   const facebookUrl = SOCIALS.find((s) => s.id === "facebook")?.url || "";
   const instagramUrl = SOCIALS.find((s) => s.id === "instagram")?.url || "";
-  const waHelp = `${waBase}?text=${encodeURIComponent(osParam === "web" ? "¡Hola! Necesito ayuda para registrarme en Coco." : "¡Hola! Necesito ayuda para descargar la app de Coco.")}`;
+  const waHelp = `${waBase}?text=${encodeURIComponent("¡Hola! Necesito ayuda con la app de Coco.")}`;
 
   return (
     <section className="storepage">
@@ -49,7 +49,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
         />
 
         <div className="storehelp">
-          <h2>{osParam === "web" ? "¿Te ayudamos a registrarte?" : "¿Te ayudamos a instalarla?"}</h2>
+          <h2>¿Necesitas ayuda?</h2>
           <p className="lead">
             Escríbenos por WhatsApp al <strong>323 100 0781</strong> o a <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> y te ayudamos con gusto.
           </p>
