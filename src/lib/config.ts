@@ -21,8 +21,10 @@ export interface AppInfo {
 }
 
 // Los enlaces vienen de variables de entorno; vacío = «Próximamente».
+// Excepción: Negocios y Repartidor ya son públicas en Google Play; la de Clientes aún no.
 // Las apps web llevan además candado: sin NEXT_PUBLIC_WEB_OPEN=true su enlace queda vacío.
 const WEB_OPEN = process.env.NEXT_PUBLIC_WEB_OPEN === "true";
+const PLAY = "https://play.google.com/store/apps/details?id=com.mannlex21.coco_app";
 export const APPS: AppInfo[] = [
   {
     id: "client",
@@ -44,7 +46,7 @@ export const APPS: AppInfo[] = [
     blurb: "Para dueños y equipos de negocios locales: publica tu catálogo, recibe pedidos y decide cómo se reparten.",
     color: "#FF6B4A",
     features: ["Pedidos con aviso inmediato", "Catálogo con secciones, extras y fotos", "Repartidores propios o independientes", "Control del efectivo y de tus ventas"],
-    playUrl: process.env.NEXT_PUBLIC_PLAY_URL_BUSINESS ?? "",
+    playUrl: process.env.NEXT_PUBLIC_PLAY_URL_BUSINESS || `${PLAY}.business`,
     appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_BUSINESS ?? "",
     webUrl: WEB_OPEN ? (process.env.NEXT_PUBLIC_WEB_URL_BUSINESS ?? "") : "",
   },
@@ -56,7 +58,7 @@ export const APPS: AppInfo[] = [
     blurb: "Reparte cuando quieras, como independiente o con los negocios donde trabajas, y gana por cada entrega.",
     color: "#3B82F6",
     features: ["Conéctate y recibe ofertas de entrega", "Ves lo que ganas antes de aceptar", "Ruta, llamada y WhatsApp en cada pedido", "Tus entregas y ganancias del día, semana y mes"],
-    playUrl: process.env.NEXT_PUBLIC_PLAY_URL_DRIVER ?? "",
+    playUrl: process.env.NEXT_PUBLIC_PLAY_URL_DRIVER || `${PLAY}.driver`,
     appStoreUrl: process.env.NEXT_PUBLIC_APPSTORE_URL_DRIVER ?? "",
     webUrl: WEB_OPEN ? (process.env.NEXT_PUBLIC_WEB_URL_DRIVER ?? "") : "",
   },
