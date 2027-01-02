@@ -81,7 +81,7 @@ const CAPTURAS = [
   ["neg-seccion", "Secciones"],
   ["neg-agregar", "Sección: «Agregar»"],
   ["neg-producto", "Formulario del producto"],
-  ["neg-propiedades", "Botón «+»: propiedades"],
+  ["neg-propiedades", "Opciones del producto"],
   ["neg-grupos", "Grupos de modificadores"],
 ];
 

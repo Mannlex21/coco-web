@@ -88,56 +88,50 @@ export function pasosMenu(g: Giro): string[] {
   const cosa = g.servicio ? "servicio" : "producto";
   const Cosa = g.servicio ? "Servicio" : "Producto";
   const pestana = g.servicio ? "Servicios" : "Productos";
-  const propiedades = [
-    g.venta || g.mayoreo || g.encargo || g.adjunto ? "Venta, mayoreo y encargos" : "",
-    g.variantes ? "Variantes" : "",
-    g.grupos ? "Modificadores" : "",
-    g.inventario && !g.variantes ? "Inventario" : "",
-    g.etiqueta ? "Etiquetas" : "",
-    g.notas ? "Notas del cliente" : "",
-    g.maximo ? "Cantidad máxima por pedido" : "",
-  ].filter(Boolean);
-
   const pasos = [
     `En ${marca("Catálogo")}, pestaña ${marca("Secciones")}, toca ${marca("Nueva Sección")}. En ${marca("Nombre de la sección")} escribe ${marca(g.seccion)} y toca ${marca("Guardar Cambios")}.`,
     `Cambia a la pestaña ${marca(pestana)} y toca ${marca(`Nuevo ${Cosa}`)}.`,
     `En ${marca(g.servicio ? "Nombre del servicio" : "Nombre del artículo")} escribe ${marca(g.producto)}. Sube su foto, y en ${marca("Descripción")} escribe: ${marca(g.descripcion)}.`,
   ];
-  if (propiedades.length)
-    pasos.push(`Toca el botón ${marca("+")} de arriba a la derecha, marca ${propiedades.map(marca).join(", ")} y toca ${marca("Listo")}. Los campos nuevos aparecen en el formulario.`);
-  if (g.venta)
-    pasos.push(`En ${marca("Se vende por")} elige ${marca(g.venta.por)} y en ${marca("Se pide de … en …")} escribe ${marca(g.venta.paso)} (o sea, de ${g.venta.porcion} en ${g.venta.porcion}).`);
-
   if (g.aproximado)
-    pasos.push(`En ${marca("Tipo de precio")} elige ${marca("Precio aproximado")} y en ${marca("Precio aproximado (MXN)")} escribe ${marca(g.precio)}. El precio final lo pones al terminar.`);
+    pasos.push(`Enciende ${marca("Precio aproximado")} en las opciones y en ${marca("Precio aproximado (MXN)")} escribe ${marca(g.precio)}. El precio final lo pones al terminar.`);
   else if (g.venta && g.venta.porcion !== "1 kg" && g.venta.porcion !== "1 m" && g.venta.porcion !== "1 l")
     pasos.push(`En ${marca(`Precio por ${g.venta.porcion} (MXN)`)} escribe ${marca(g.precio)}. Es el precio de cada ${g.venta.porcion}: ${g.venta.equivale}.`);
   else if (g.venta) pasos.push(`En ${marca(`Precio por ${g.venta.porcion} (MXN)`)} escribe ${marca(g.precio)}.`);
   else pasos.push(`En ${marca("Precio (MXN)")} escribe ${marca(g.precio)}.${g.variantes ? " Es el precio que usa una variante sin precio propio." : ""}`);
 
+  const conOpciones = g.venta || g.aproximado || g.mayoreo || g.encargo || g.adjunto || g.variantes || g.grupos || g.inventario || g.maximo || g.notas || g.etiqueta;
+  if (conOpciones)
+    pasos.push(
+      g.servicio
+        ? `Lo demás está debajo, en ${marca("Opciones")}: toca lo que quieras llenar y después ${marca("Listo")}.`
+        : `Lo demás está debajo, en ${marca("Recomendado para tu giro")} y ${marca("Más opciones")} (toca ${marca("Ver … opciones más")} si no lo ves). Toca lo que quieras llenar y después ${marca("Listo")}.`,
+    );
+  if (g.venta)
+    pasos.push(`Toca ${marca("Venta por peso o medida")}. En ${marca("Se vende por")} elige ${marca(g.venta.por)}, en ${marca("Se pide de … en …")} escribe ${marca(g.venta.paso)} (o sea, de ${g.venta.porcion} en ${g.venta.porcion}) y toca ${marca("Listo")}. El precio de arriba pasa a ser ${marca(`Precio por ${g.venta.porcion} (MXN)`)}.`);
   if (g.minutos) pasos.push(`En ${marca("Tiempo máximo de ejecución (minutos)")} escribe ${marca(g.minutos)}. Con eso la app aparta el horario.`);
   if (g.variantes)
     pasos.push(
-      `En ${marca("Variantes del producto")} toca ${marca("Nueva variante")}. Escribe el nombre y su precio, y toca ${marca("Crear variante")}. Haz una por cada una: ${g.variantes.map(([n, p]) => `${marca(n)} $${p}`).join(", ")}.${g.inventario ? ` En ${marca("Inventario (opcional)")} de cada variante escribe cuántas tienes.` : ""}`,
+      `En ${marca("Tamaños o variantes")} toca ${marca("Agregar")} (para las siguientes, ${marca("Nueva variante")}). Escribe el nombre y su precio, y toca ${marca("Crear variante")}. Haz una por cada una: ${g.variantes.map(([n, p]) => `${marca(n)} $${p}`).join(", ")}.${g.inventario ? ` En ${marca("Inventario")} de cada variante escribe cuántas tienes.` : ""}`,
     );
   for (const gr of g.grupos ?? [])
     pasos.push(
-      `En ${marca("Grupos de modificadores")} toca ${marca("Agregar")} y luego ${marca("Crear nuevo")}. En ${marca("Nombre visible para el cliente")} y en ${marca("Nombre interno")} escribe ${marca(gr.nombre)}. En ${marca("Modificadores del grupo")} toca ${marca("Agregar")} → ${marca("Crear nuevo")} por cada opción (${gr.opciones.map(marca).join(", ")}); el precio va en ${marca("Precio extra (MXN)")} y se guarda con ${marca("Crear modificador")}. Pon ${marca("Mín. permitidos")} ${gr.min} y ${marca("Máx. permitidos")} ${gr.max}, y toca ${marca("Guardar cambios")}.`,
+      `En ${marca("Extras y modificadores")} toca ${marca("Agregar")} y luego ${marca("Crear nuevo")}. En ${marca("Nombre que ve el cliente")} escribe ${marca(gr.nombre)}. En ${marca("Opciones del grupo")} toca ${marca("Agregar")} → ${marca("Crear nuevo")} por cada opción (${gr.opciones.map(marca).join(", ")}); el precio va en ${marca("Precio extra (MXN, 0 = gratis)")} y se guarda con ${marca("Crear modificador")}. ${gr.min > 0 ? `En ${marca("¿Es obligatorio elegir?")} marca ${marca("Sí")}, pon ${marca("Tiene que elegir al menos")} ${gr.min}` : `En ${marca("¿Es obligatorio elegir?")} deja ${marca("No")}`} y ${marca("Puede elegir hasta")} ${gr.max}. Toca ${marca("Guardar cambios")}.`,
     );
   if (g.mayoreo) {
     const [desde, precio, explica] = g.mayoreo;
     pasos.push(
-      `En ${marca("Mayoreo (opcional)")} toca ${marca("+ Agregar precio por mayoreo")}. En ${marca(g.venta ? `Desde (veces ${g.venta.porcion})` : "Desde (piezas)")} escribe ${marca(desde)} y en ${marca(g.venta ? `Precio por ${g.venta.porcion}` : "Precio c/u")} escribe ${marca(precio)}. ${explica}.`,
+      `En ${marca("Precio por mayoreo")} toca ${marca("+ Agregar precio por mayoreo")}. En ${marca(g.venta ? `Desde (veces ${g.venta.porcion})` : "Desde (piezas)")} escribe ${marca(desde)} y en ${marca(g.venta ? `Precio por ${g.venta.porcion}` : "Precio c/u")} escribe ${marca(precio)}. ${explica}.`,
     );
   }
-  if (g.encargo) pasos.push(`En ${marca("Por encargo: horas de anticipación")} escribe ${marca(g.encargo)}. El cliente elige fecha y hora al pedir.`);
+  if (g.encargo) pasos.push(`En ${marca("Por encargo")}, en ${marca("Horas de anticipación")}, escribe ${marca(g.encargo)}. El cliente elige fecha y hora al pedir.`);
   if (g.adjunto)
     pasos.push(
-      `En ${marca("El cliente debe adjuntar")} elige ${marca("Un archivo (PDF o imagen)")}. En ${marca("¿Qué le pides?")} escribe ${marca(g.adjunto.pide)}, en ${marca("¿Es obligatorio?")} elige ${marca("Sí")} y en ${marca("¿Cómo se cuenta la cantidad?")} elige ${marca(g.adjunto.cuenta)}.`,
+      `En ${marca("Archivo del cliente")}, en ${marca("El cliente debe adjuntar")}, elige ${marca("Un archivo (PDF o imagen)")}. En ${marca("¿Qué le pides?")} escribe ${marca(g.adjunto.pide)}, en ${marca("¿Es obligatorio?")} elige ${marca("Sí")} y en ${marca("¿Cómo se cuenta la cantidad?")} elige ${marca(g.adjunto.cuenta)}.`,
     );
   if (g.inventario && !g.variantes) pasos.push(`En ${marca("Inventario")} escribe ${marca(g.inventario)}. Baja solo con cada venta; en cero ya no se puede pedir.`);
-  if (g.maximo) pasos.push(`En ${marca("Cantidad máxima por pedido")} escribe ${marca(g.maximo)}.`);
-  if (g.notas) pasos.push(`Enciende ${marca("Instrucciones especiales")} para que el cliente te deje una nota.`);
+  if (g.maximo) pasos.push(`En ${marca(g.servicio ? "Máximo por cita" : "Máximo por pedido")} escribe ${marca(g.maximo)}.`);
+  if (g.notas) pasos.push(`Enciende ${marca("Notas del cliente")} para que el cliente te deje una nota.`);
   if (g.etiqueta) pasos.push(`En ${marca("Etiquetas")} elige ${marca(g.etiqueta)}.`);
 
   pasos.push(`Toca ${marca("Guardar cambios")}. Todavía es un borrador: tus clientes no lo ven hasta que esté en una sección.`);
@@ -200,7 +194,7 @@ export const GIROS: Giro[] = [
   { nombre: "Ropa, calzado y joyería", secciones: ["Dama", "Caballero", "Niños", "Accesorios"], seccion: "Caballero",
     producto: "Playera básica", descripcion: "100 % algodón, cuello redondo.", precio: "150",
     variantes: [["Chica azul", "150"], ["Mediana azul", "150"], ["Grande negra", "160"]], inventario: "por variante",
-    consejos: ["Máximo 10 variantes por producto: una por cada talla y color.", "Ponle su foto a cada color.", "Para anunciar una oferta, marca «Precio anterior» en el botón «+» y escribe el precio de antes."] },
+    consejos: ["Máximo 10 variantes por producto: una por cada talla y color.", "Ponle su foto a cada color.", "Para anunciar una oferta, en el producto toca «Precio anterior» y escribe el precio de antes."] },
   { nombre: "Papelería", secciones: ["Útiles escolares", "Oficina", "Impresiones y copias"], seccion: "Impresiones y copias",
     producto: "Impresión a color", descripcion: "Hoja carta a color. Se cobra por página.", precio: "5",
     adjunto: { pide: "Documento a imprimir", cuenta: "Por página (documentos)" },
